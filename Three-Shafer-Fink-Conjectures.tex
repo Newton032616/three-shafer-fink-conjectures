@@ -1,0 +1,313 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% Standalone source. Run pdfLaTeX twice to resolve cross-references.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Three Shafer-Fink conjectures of Xu, Sun and Chen},
+  pdfauthor={Identical(OpenAI)},
+  pdfsubject={Derivative ratios and sharp multiplicative bounds},
+  pdfkeywords={Shafer-Fink inequality, inverse functions, Descartes rule of signs}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\atanh}{arctanh}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\xstar}{x_{\ast}}
+\newcommand{\Rsin}{R_{\mathrm s}}
+\newcommand{\Rtan}{R_{\mathrm t}}
+\newcommand{\Rhyp}{R_{\mathrm h}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.35em}
+\title{\bfseries Three Shafer--Fink conjectures of\\ Xu, Sun and Chen}
+\author{\normalsize Identical}
+\date{\small 30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Xu, Sun and Chen proposed bounds for the inverse sine, inverse tangent
+and inverse hyperbolic tangent by matching their Maclaurin expansions
+through degree seven. We prove all three inequalities by showing that
+each approximant divided by its target function is strictly monotone.
+A logarithmic derivative reduces the problem to two polynomials with
+seven terms each. The order of contact at the origin accounts for a
+triple root of each polynomial, leaving at most one further positive
+root. The quotient ranges give sharp multiplicative bounds, including
+strict inequalities at both finite right endpoints.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 26D05, 33B10.\\
+\textit{Keywords.} Shafer--Fink inequalities, derivative ratios, Descartes' rule of signs.
+
+\section{The conjectures and a monotonicity theorem}
+
+A classical lower bound for $\arcsin x$ on $(0,1]$ is
+$3x/(2+\sqrt{1-x^2})$. One approach to improving this estimate is
+to vary the weights in the denominator \cite{Malesevic}. Xu, Sun and
+Chen \cite{XSC} also varied the exponent and the scale of $x^2$.
+For their three approximants, write
+\begin{equation}\label{eq:models}
+\begin{aligned}
+ \Rsin(x)&=\frac{1459x}{864+595(1-\frac{1741}{1785}x^2)^{1459/3482}},\\[4pt]
+ \Rtan(x)&=\frac{53x}{18+35(1+\frac{109}{105}x^2)^{53/109}},\\[4pt]
+ \Rhyp(x)&=\frac{53x}{18+35(1-\frac{109}{105}x^2)^{53/109}}.
+\end{aligned}
+\end{equation}
+Set $\xstar=\sqrt{105/109}=\sqrt{11445}/109$. All powers in
+\eqref{eq:models} are taken on nonnegative bases, with $0^a=0$ for $a>0$.
+We use $\atanh x=\tfrac12\log((1+x)/(1-x))$ for $|x|<1$.
+
+\begin{theorem}\label{thm:main}
+The quotient $\Rsin(x)/\arcsin x$ is strictly decreasing on $(0,1]$.
+The quotients $\Rtan(x)/\arctan x$ and $\Rhyp(x)/\atanh x$ are strictly
+increasing on $(0,\infty)$ and $(0,\xstar]$, respectively.
+In particular,
+\begin{align}
+ \Rsin(x)&<\arcsin x  &&(0<x\le 1),\label{eq:sin}\\
+ \arctan x&<\Rtan(x) &&(x>0),\label{eq:tan}\\
+ \atanh x&<\Rhyp(x) &&(0<x\le\xstar).\label{eq:hyp}
+\end{align}
+\end{theorem}
+
+On the open intervals these are precisely Conjectures~1--3 of
+\cite[formulas (23), (27) and (35)]{XSC}. The expansions in
+\cite[formulas (22), (26) and (32)]{XSC} give errors of order $O(x^9)$
+at zero. We use the first nonzero error coefficient to locate a
+multiple root in a global sign argument.
+
+\section{Two derivative ratios for three functions}
+
+For any of the three pairs $(f,R)$, put
+\[
+ z=\sigma x^2,\qquad u=1+cz,\qquad v=u^a,\qquad
+ P=A+Bv,\qquad R(x)=\frac{(A+B)x}{P}.
+\]
+The parameters below give $f'(x)=(1+z)^{-1/d}$. The letters
+$\mathrm S$ and $\mathrm T$ distinguish the two sets of coefficients.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cccccccrr@{}}
+\toprule
+Case & $f(x)$ & $R(x)$ & $A$ & $B$ & $c$ & $a$ & $\sigma$ & $d$\\
+\midrule
+$\mathrm S$ & $\arcsin x$ & $\Rsin(x)$ & 864 & 595 & $1741/1785$ & $1459/3482$ & $-1$ & 2\\
+$\mathrm T$ & $\arctan x$ & $\Rtan(x)$ & 18 & 35 & $109/105$ & $53/109$ & $+1$ & 1\\
+$\mathrm T$ & $\atanh x$ & $\Rhyp(x)$ & 18 & 35 & $109/105$ & $53/109$ & $-1$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Until the endpoint argument we work in the interiors of the stated
+intervals. There $u>0$ and $W=u+c-1=c(1+z)>0$. Put
+\[
+ q=1-2a,\qquad Q=Au+B(qu+2a)v.
+\]
+Since $0<a<1/2$, we have $P,Q>0$. The identities
+$xu'(x)=2(u-1)$ and $Q=uP-2aB(u-1)v$ give
+\begin{equation}\label{eq:J}
+ R'(x)=\frac{(A+B)Q}{uP^2},\qquad
+ J(u):=\left(\frac{R'(x)}{f'(x)}\right)^d
+       =\frac Wc\left(\frac{(A+B)Q}{uP^2}\right)^d.
+\end{equation}
+In particular, $J(1)=1$. The right side depends on $\sigma$ only
+through $u$. Thus the two rows of case $\mathrm T$ use the same
+function $J$ on opposite sides of $1$.
+
+Along $v=u^a$ the operator $\D=u\partial_u+av\partial_v$ acts as
+$u\,\dd/\dd u$. Taking the logarithmic derivative in \eqref{eq:J} yields
+\begin{equation}\label{eq:M}
+ \begin{aligned}
+ M(u)&:=WQP\,\D\log J\\
+     &=\bigl[uQ+dW(\D Q-Q)\bigr]P-2dWQ\,\D P .
+ \end{aligned}
+\end{equation}
+Consequently $M(u)$ and $J'(u)$ have the same sign wherever $u,W>0$.
+The second line defines $M$ for every $u>0$, even when $W\le 0$.
+
+\section{A triple root and a count of sign changes}
+
+\begin{lemma}\label{lem:contact}
+At $u=1$ the function $M$ has a zero of order three. Its sign just
+to the right of $1$ is negative in case $\mathrm S$ and positive in
+case $\mathrm T$.
+\end{lemma}
+
+\begin{proof}
+Write $R(x)=x r(z)$, where
+\[
+ r(z)=\frac{A+B}{A+B(1+cz)^a}=\sum_{n\ge0}r_n z^n .
+\]
+This power series converges in a neighborhood of zero. Multiplication
+by the denominator gives a short recurrence for the required coefficients,
+\[
+ r_0=1,\qquad
+ r_n=-\frac{B}{A+B}\sum_{j=1}^n\binom aj c^j r_{n-j}\quad(n\ge1).
+\]
+Since $R'(x)=r(z)+2zr'(z)$, the coefficient of $z^n$ in
+$R'(x)-f'(x)$ is $(2n+1)r_n-\binom{-1/d}{n}$.
+The recurrence gives the following values, with
+$K=9r_4-\binom{-1/d}{4}$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Case & $r_1$ & $r_2$ & $r_3$ & $r_4$ & $K$\\
+\midrule
+$\mathrm S$ & $-1/6$ & $3/40$ & $-5/112$ & $242329/7996800$ & $-59/83300$\\
+$\mathrm T$ & $-1/3$ & $1/5$ & $-1/7$ & $409/3675$ & $2/1225$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both rows the coefficients of orders zero through three cancel.
+As $z=(u-1)/c$ and $f'(0)=1$, we obtain
+\[
+ R'(x)-f'(x)=Kz^4+O(z^5),\qquad
+ \log J(u)=\frac{dK}{c^4}(u-1)^4+O((u-1)^5).
+\]
+These are analytic expansions near $z=0$ and $u=1$, respectively.
+Differentiating the latter series and using $W(1)=c$ and
+$P(1)=Q(1)=A+B$ in \eqref{eq:M} gives
+\[
+ M(u)=\frac{4dK(A+B)^2}{c^3}(u-1)^3+O((u-1)^4).
+\]
+The two nonzero values of $K$ give the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:sign}
+In case $\mathrm S$, $M(u)>0$ for $0<u<1$.
+In case $\mathrm T$, $M(u)<0$ for $0<u<1$ and $M(u)>0$ for $u>1$.
+\end{lemma}
+
+\begin{proof}
+Put $h=c-1$. To expand \eqref{eq:M}, use
+\[
+ \D P=aBv,\qquad
+ \D Q-Q=Bv\bigl[aq u+2a(a-1)\bigr].
+\]
+In the table each term of $M$ is the product of the first three
+columns. The last two columns give its coefficient sign after
+substitution of the two parameter sets.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cclcc@{}}
+\toprule
+Monomial & Factor & Remaining coefficient & $\mathrm S$ & $\mathrm T$\\
+\midrule
+$v$     & $AB$  & $-2da(1-a)h$                          & $+$ & $-$\\
+$v^2$   & $B^2$ & $-2da(1+a)h$                          & $+$ & $-$\\
+$uv$    & $AB$  & $2a-da[2(1-a)+(1+2a)h]$               & $-$ & $+$\\
+$uv^2$  & $B^2$ & $2a-da[2(1+a)+qh]$                    & $-$ & $-$\\
+$u^2$   & $A^2$ & $1$                                   & $+$ & $+$\\
+$u^2v$  & $AB$  & $1+q-da(1+2a)$                        & $-$ & $+$\\
+$u^2v^2$& $B^2$ & $q(1-da)$                             & $+$ & $+$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the penultimate coefficient after division by $AB$ is
+$-1146757/3031081$ in case $\mathrm S$ and $813/11881$ in case
+$\mathrm T$. The order of the rows matters. Since $0<a<1/2$,
+\[
+ a<2a<1+a<1+2a<2<2+a<2+2a.
+\]
+Writing $a=\ell/k$ with positive integers $\ell,k$, we see that
+$F(t)=M(t^k)$ is a polynomial in $t$ with the terms in increasing
+degree as displayed. The map $t\mapsto t^k$ preserves the order of
+the zero at $1$ since its derivative there is $k>0$.
+
+By Descartes' rule of signs \cite{Wang}, the number of positive zeros
+of $F$, counted with multiplicity, is at most the number of sign
+changes. In case $\mathrm T$ there are three changes. The triple
+root at $1$ from Lemma~\ref{lem:contact} exhausts this count, so the
+local signs on both sides persist throughout the two intervals.
+
+In case $\mathrm S$ there are four changes. By
+Lemma~\ref{lem:contact}, $F$ is positive immediately to the left of
+$1$ and negative immediately to its right. The leading coefficient
+is positive, so $F$ has a further zero in $(1,\infty)$. Together
+with the triple zero this leaves no positive root below $1$.
+Thus $F(t)>0$ on $(0,1)$, which proves the claim for $M$.
+\end{proof}
+
+\section{Quotient monotonicity and sharp bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $g(x)=R'(x)/f'(x)=J(u)^{1/d}$. On each open interval $J$ is
+positive. In case $\mathrm S$, $u$ decreases from $1$ towards $1-c$
+and $J'(u)>0$ by Lemma~\ref{lem:sign}. Hence $g$ strictly decreases.
+For $\arctan$, $u>1$ increases and $J'(u)>0$. For $\atanh$, $u<1$
+decreases and $J'(u)<0$. Thus $g$ strictly increases in both
+instances of case $\mathrm T$.
+
+As $R(0)=f(0)=0$ and $f'>0$, differentiation gives
+\[
+ \left(\frac{R}{f}\right)'(x)
+ =\frac{f'(x)}{f(x)^2}
+   \int_0^x \bigl(g(x)-g(y)\bigr)f'(y)\,\dd y .
+\]
+The integrand has a strict sign for $0<y<x$, so $R/f$ has the same
+strict monotonicity as $g$. All three quotients tend to $1$ at zero
+because $R'(0)=f'(0)=1$.
+
+At $x=1$ for $\arcsin$ and at $x=\xstar$ for $\atanh$, the quotients
+extend continuously. For any interior point $x$, choose a point $y$
+strictly between $x$ and the endpoint. The strict comparison of the
+quotients at $x$ and $y$ persists between $x$ and the endpoint by
+monotonicity and continuity. This proves the endpoint assertions
+without differentiating there.
+\end{proof}
+
+\begin{corollary}\label{cor:range}
+The following bounds are sharp in the sense that each displayed
+constant is the infimum or supremum of the corresponding quotient:
+\begin{align*}
+ \frac{2\Rsin(1)}{\pi}
+ &\le \frac{\Rsin(x)}{\arcsin x}<1
+ &&(0<x\le1),\\[3pt]
+ 1&<\frac{\Rhyp(x)}{\atanh x}
+ \le \frac{53\xstar}{18\atanh \xstar}
+ &&(0<x\le\xstar).
+\end{align*}
+The range of $\Rtan(x)/\arctan x$ on $(0,\infty)$ is $(1,\infty)$.
+\end{corollary}
+
+\begin{proof}
+The two finite extremal values follow by evaluation at the right
+endpoints, using $\Rhyp(\xstar)=53\xstar/18$. For the remaining
+quotient, \eqref{eq:models} and $\arctan x\to\pi/2$ give
+\[
+ \frac{\Rtan(x)}{\arctan x}
+ \sim \frac{106}{35\pi}\left(\frac{105}{109}\right)^{53/109}
+          x^{3/109}\qquad(x\to\infty).
+\]
+The result now follows from continuity, Theorem~\ref{thm:main} and
+the limits at zero.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Malesevic}
+B.~J. Male\v{s}evi\'c,
+\href{https://files.ele-math.com/articles/mia-10-49.pdf}{An application
+of $\lambda$-method on inequalities of Shafer--Fink's type},
+\emph{Math. Inequal. Appl.} \textbf{10} (2007), 529--534.
+
+\bibitem{Wang}
+X.~Wang,
+A simple proof of Descartes's rule of signs,
+\emph{Amer. Math. Monthly} \textbf{111} (2004), 525--526.
+
+\bibitem{XSC}
+S.-W. Xu, J.-L. Sun and C.-P. Chen,
+New Shafer--Fink type inequalities for inverse trigonometric,
+inverse hyperbolic and arc lemniscate functions,
+\emph{Appl. Anal. Discrete Math.} \textbf{20} (2026), 81--102.
+\href{https://doi.org/10.2298/AADM250324010X}{doi:10.2298/AADM250324010X}.
+\end{thebibliography}
+\end{document}
+
