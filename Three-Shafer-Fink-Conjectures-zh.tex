@@ -1,9 +1,9 @@
 % !TeX program = xelatex
 % !TeX encoding = UTF-8
-% 独立源文件。使用 XeLaTeX 编译两次以解析交叉引用。
+% 使用 XeLaTeX 编译两次。参考文献已内嵌。
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=28mm,top=26mm,bottom=27mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=29mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,needspace}
 \usepackage{fontspec}
 \IfFileExists{xeCJK.sty}{%
   \usepackage{xeCJK}
@@ -17,292 +17,657 @@
   \XeTeXlinebreaklocale "zh"
   \XeTeXlinebreakskip=0pt plus 1pt
 }
-\renewcommand{\abstractname}{摘要}
-\renewcommand{\refname}{参考文献}
-\renewcommand{\proofname}{证明}
-\linespread{1.12}
-\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{indentfirst}
+\usepackage[unicode,hidelinks,hyperfootnotes=false]{hyperref}
 \hypersetup{
-  pdftitle={Xu、Sun 和 Chen 的三个 Shafer-Fink 型猜想},
+  pdftitle={三个 Shafer-Fink 型猜想的证明及推广},
   pdfauthor={Identical},
-  pdfsubject={导数之比与最优乘法界},
-  pdfkeywords={Shafer-Fink 型不等式, 反函数, 笛卡尔符号法则}}
-\newtheoremstyle{zhplain}{7pt}{7pt}{\normalfont}{}{\bfseries}{．}{.4em}{}
+  pdfsubject={一类二项积分的单侧估计及其相对误差},
+  pdfkeywords={Shafer-Fink 型不等式, 二项积分, 广义多项式, 相对误差}}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{\normalfont\bfseries 证明}
+\newtheoremstyle{zhplain}{7pt}{7pt}{\normalfont}{}{\bfseries}{}{1em}{}
 \theoremstyle{zhplain}
-\newtheorem{theorem}{定理}
+\newtheorem{theorem}{定理}[section]
 \newtheorem{lemma}[theorem]{引理}
 \newtheorem{corollary}[theorem]{推论}
+\newtheorem{proposition}[theorem]{命题}
+\numberwithin{equation}{section}
 \DeclareMathOperator{\atanh}{arctanh}
 \newcommand{\D}{\mathcal D}
 \newcommand{\dd}{\mathrm d}
 \newcommand{\xstar}{x_{\ast}}
-\newcommand{\Rsin}{R_{\mathrm s}}
-\newcommand{\Rtan}{R_{\mathrm t}}
-\newcommand{\Rhyp}{R_{\mathrm h}}
-\raggedbottom
-\setlength{\emergencystretch}{1em}
+\linespread{1.10}
 \setlength{\parindent}{2em}
-\title{\bfseries Xu、Sun 和 Chen 的三个 Shafer--Fink 型猜想}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+
+\title{\bfseries 三个 Shafer--Fink 型猜想的证明及推广}
 \author{\normalsize Identical}
-\date{\small 2026 年 12 月 30 日}
+\date{\small v1.0 \enspace$\cdot$\enspace 2027 年 1 月 1 日}
 
 \begin{document}
 \maketitle
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{\textbf{人工智能使用声明}\quad 本文使用 ChatGPT（OpenAI）进行文献检索、数学推理、证明生成及论文撰写。本文尚未经过同行评议。}
+\endgroup
 
-\begin{abstract}
-Xu、Sun 和 Chen 构造了反正弦、反正切和反双曲正切函数的三个近似式，
-使各近似式与相应函数的麦克劳林展开直到七次项都相同，并据此猜测了三个不等式。
-本文证明每个近似式与相应函数之比均严格单调，从而证明这三个猜想。
-取对数导数后，问题归结为判定两个七项多项式的符号。
-由近似式与相应函数在原点的接触阶数可知，两个多项式各有一个三重根。
-再由笛卡尔符号法则可知，每个多项式至多还有一个正根。
-由三个比值的值域可确定最优乘法界。两个有限右端点处的猜想不等式也严格成立。
-\end{abstract}
+\begin{quotation}
+\small
+\noindent\textbf{摘要}\quad
+本文证明 Xu、Sun 和 Chen 提出的三个 Shafer--Fink 型猜想，并将其推广至二项积分
+$F_{p,\sigma}(x)=\int_0^x(1+\sigma t^2)^{-p}\,\dd t$，其中 $\sigma=\pm1$。
+设 $R_{p,\sigma}(x)=(1+b)x/[b+(1+\sigma cx^2)^d]$，在下述参数范围内由
+$R_{p,\sigma}(x)-F_{p,\sigma}(x)=O(x^9)$ 确定 $b,c,d$。
+当 $0<p<27/43$ 且 $\sigma=-1$ 时，比值 $R_{p,\sigma}/F_{p,\sigma}$ 严格递减。
+当 $19/20\le p<39/31$ 时，对 $\sigma=\pm1$，该比值在相应区间上均严格递增。
+证明利用原点处的逼近阶确定一个广义多项式在 $1$ 处的零点重数，再由 Descartes 符号法则估计其正零点个数。
+作为应用，给出三个猜想中比值的精确值域及有限区间上使一致相对误差最小的常数因子。
 
-\noindent\textbf{2020 年数学主题分类}\quad 26D05，33B10。\\
-\textbf{关键词}\quad Shafer--Fink 型不等式，导数之比，笛卡尔符号法则。
+\smallskip
+\noindent\textbf{关键词}\quad Shafer--Fink 型不等式\quad 二项积分\quad 广义多项式\quad 相对误差
 
-\section{三个猜想与单调性定理}
+\noindent\textbf{MSC（2020）主题分类}\quad 26D05，33B10
+\end{quotation}
 
-在 $(0,1]$ 上，$\arcsin x$ 的一个经典下界为 $3x/(2+\sqrt{1-x^2})$。
-改进这一估计的一种方法是调整分母中各项的权重 \cite{Malesevic}。
-Xu、Sun 和 Chen \cite{XSC} 还改变了幂指数和 $x^2$ 的系数。将他们提出的三个近似式记为
-\begin{equation}\label{eq:models}
-\begin{aligned}
- \Rsin(x)&=\frac{1459x}{864+595(1-\frac{1741}{1785}x^2)^{1459/3482}},\\[4pt]
- \Rtan(x)&=\frac{53x}{18+35(1+\frac{109}{105}x^2)^{53/109}},\\[4pt]
- \Rhyp(x)&=\frac{53x}{18+35(1-\frac{109}{105}x^2)^{53/109}}.
-\end{aligned}
-\end{equation}
-令 $\xstar=\sqrt{105/109}=\sqrt{11445}/109$。
-式 \eqref{eq:models} 中各幂的底数均取非负值，且当 $a>0$ 时约定 $0^a=0$。
-对 $|x|<1$，记 $\atanh x=\tfrac12\log((1+x)/(1-x))$。
+\section{引言与主要结果}\label{sec:intro}
 
-\begin{theorem}\label{thm:main}
-比值 $\Rsin(x)/\arcsin x$ 在 $(0,1]$ 上严格递减。
-比值 $\Rtan(x)/\arctan x$ 在 $(0,\infty)$ 上严格递增，
-比值 $\Rhyp(x)/\atanh x$ 在 $(0,\xstar]$ 上严格递增。特别地，
+经典的 Shafer--Fink 不等式给出反正弦函数的双边估计
+\[
+ \frac{3x}{2+\sqrt{1-x^2}}\le \arcsin x
+ \le \frac{\pi x}{2+\sqrt{1-x^2}},\qquad 0\le x\le1.
+\]
+将分母中的根式换为 $(1-cx^2)^d$，并适当选取系数，可以提高下界在原点的逼近阶。
+Xu、Sun 和 Chen~\cite{XSC} 对反正弦、反正切和反双曲正切函数分别给出了这类近似式，
+并提出如下三个猜想（见该文的猜想 1--3，式 (23)、(27) 和 (35)）。
+记 $\xstar=\sqrt{105/109}$。
+
 \begin{align}
- \Rsin(x)&<\arcsin x  &&(0<x\le 1),\label{eq:sin}\\
- \arctan x&<\Rtan(x) &&(x>0),\label{eq:tan}\\
- \atanh x&<\Rhyp(x) &&(0<x\le\xstar).\label{eq:hyp}
+ R_1(x)&:=\frac{1459x}{864+595(1-\frac{1741}{1785}x^2)^{1459/3482}}
+ <\arcsin x, &&0<x<1,\label{eq:c1}\\[3pt]
+ R_2(x)&:=\frac{53x}{18+35(1+\frac{109}{105}x^2)^{53/109}}
+ >\arctan x, &&x>0,\label{eq:c2}\\[3pt]
+ R_3(x)&:=\frac{53x}{18+35(1-\frac{109}{105}x^2)^{53/109}}
+ >\atanh x, &&0<x<\xstar.\label{eq:c3}
 \end{align}
+
+令 $f_1(x)=\arcsin x$，$f_2(x)=\arctan x$，$f_3(x)=\atanh x$。
+由文献~\cite{XSC} 的式 (22)、(26) 和 (32) 知
+\[
+ R_j(x)-f_j(x)=O(x^9),\qquad x\to0,\quad j=1,2,3.
+\]
+这一局部估计本身不能确定误差在整个区间上的符号。
+本文证明，在各自的定义区间内，$R_1/f_1$ 严格递减，而 $R_2/f_2$ 和 $R_3/f_3$ 严格递增。
+由于三个比值在原点的右极限均为 $1$，上述单调性蕴含~\eqref{eq:c1}--\eqref{eq:c3}。
+
+为统一处理上述三个比值，注意到
+\[
+ f_1'(x)=(1-x^2)^{-1/2},\qquad
+ f_2'(x)=(1+x^2)^{-1},\qquad
+ f_3'(x)=(1-x^2)^{-1}.
+\]
+因此，对 $0<p<39/31$ 及 $\sigma\in\{-1,1\}$，令
+\begin{equation}\label{eq:family}
+ F_{p,\sigma}(x)=\int_0^x(1+\sigma t^2)^{-p}\,\dd t.
+\end{equation}
+则 $F_{1/2,-1}=f_1$，$F_{1,1}=f_2$，$F_{1,-1}=f_3$。
+与此相应，令
+\begin{equation}\label{eq:R}
+ R_{p,\sigma}(x)=\frac{(1+b_p)x}{b_p+(1+\sigma c_p x^2)^{d_p}}.
+\end{equation}
+分子中的因子 $1+b_p$ 使得 $R_{p,\sigma}'(0)=F_{p,\sigma}'(0)=1$。
+再令两函数在原点展开式中 $x^3,x^5,x^7$ 的系数分别相等，即可确定 $b_p,c_p,d_p$。
+具体地，记
+\[
+ L(p)=783+261p-172p^2,\qquad N(p)=216+387p-179p^2,
+\]
+则
+\begin{equation}\label{eq:params}
+ b_p=\frac{72(p+1)(3-2p)}{35p(9-p)},\qquad
+ c_p=\frac{L(p)}{105(9-p)},\qquad d_p=\frac{N(p)}{L(p)}.
+\end{equation}
+第~\ref{sec:make} 节给出参数的推导。区间内部的实幂均取正底数，有限右端点处的函数值按连续性定义。
+
+\Needspace{12\baselineskip}
+\begin{theorem}\label{thm:main}
+设 $F_{p,\sigma}$ 和 $R_{p,\sigma}$ 由~\eqref{eq:family}--\eqref{eq:params} 给出。则有
+
+\smallskip
+\noindent{\rm (i)} 若 $0<p<27/43$，则 $R_{p,-1}/F_{p,-1}$ 在 $(0,1]$ 上严格递减，且
+\[
+ R_{p,-1}(x)<F_{p,-1}(x),\qquad 0<x\le1.
+\]
+
+\noindent{\rm (ii)} 若 $19/20\le p<39/31$，则 $R_{p,\sigma}/F_{p,\sigma}$ 在 $I_{p,\sigma}$ 上严格递增，且
+\[
+ R_{p,\sigma}(x)>F_{p,\sigma}(x),\qquad x\in I_{p,\sigma},
+\]
+其中 $I_{p,1}=(0,\infty)$，$I_{p,-1}=(0,1/\sqrt{c_p}\,]$。
 \end{theorem}
 
-将上述三个不等式限制在相应的开区间上，便得到文献
-\cite[式 (23)、(27) 和 (35)]{XSC} 中的猜想 1、2 和 3。
-由文献 \cite[式 (22)、(26) 和 (32)]{XSC} 中的展开式可知，
-三个近似式在原点附近的误差均为 $O(x^9)$。
-下文将利用误差展开式中首个非零项的系数确定一个重根及其附近的符号，进而在整个区间上判定符号。
+定理~\ref{thm:main} 所列参数范围是充分条件，其最优性不在本文讨论之列。
+证明中先考察 $R_{p,\sigma}'/F_{p,\sigma}'$。
+经代换 $u=1+\sigma c_p x^2$，该比值的导数与 $(u-1)M(u)$ 同号，
+其中 $M$ 为至多含七项的实指数幂和。
+条件 $R_{p,\sigma}-F_{p,\sigma}=O(x^9)$ 保证 $u=1$ 是 $M$ 的至少三重零点。
+另一方面，$M$ 的正零点总重数在 (i)、(ii) 中分别不超过 $4$ 和 $3$。
+因此，仅在 (i) 中尚需排除所考察区间内的一个可能的单零点。
 
-\section{三个函数与两类导数比}
+\section{近似式的确定}\label{sec:make}
 
-对任意一组函数及其近似式 $(f,R)$，令
-\[
- z=\sigma x^2,\qquad u=1+cz,\qquad v=u^a,\qquad
- P=A+Bv,\qquad R(x)=\frac{(A+B)x}{P}.
-\]
-按照下表选取参数，则 $f'(x)=(1+z)^{-1/d}$。
-用 $\mathrm S$ 和 $\mathrm T$ 区分两组系数。
-\begin{center}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}cccccccrr@{}}
-\toprule
-情形 & $f(x)$ & $R(x)$ & $A$ & $B$ & $c$ & $a$ & $\sigma$ & $d$\\
-\midrule
-$\mathrm S$ & $\arcsin x$ & $\Rsin(x)$ & 864 & 595 & $1741/1785$ & $1459/3482$ & $-1$ & 2\\
-$\mathrm T$ & $\arctan x$ & $\Rtan(x)$ & 18 & 35 & $109/105$ & $53/109$ & $+1$ & 1\\
-$\mathrm T$ & $\atanh x$ & $\Rhyp(x)$ & 18 & 35 & $109/105$ & $53/109$ & $-1$ & 1\\
-\bottomrule
-\end{tabular}
-\end{center}
-先在各区间的内部讨论，端点留待最后处理。
-此时 $u>0$ 且 $W=u+c-1=c(1+z)>0$。令
-\[
- q=1-2a,\qquad Q=Au+B(qu+2a)v.
-\]
-由 $0<a<1/2$ 可知 $P,Q>0$。利用恒等式
-$xu'(x)=2(u-1)$ 和 $Q=uP-2aB(u-1)v$，得到
-\begin{equation}\label{eq:J}
- R'(x)=\frac{(A+B)Q}{uP^2},\qquad
- J(u):=\left(\frac{R'(x)}{f'(x)}\right)^d
-       =\frac Wc\left(\frac{(A+B)Q}{uP^2}\right)^d.
+令 $z=\sigma x^2$。对形如 $ax/[b+(1+cz)^d]$ 的近似式，
+考察其倒数与 $x$ 的乘积。在该乘积关于 $z$ 的展开式中，$b$ 只出现在常数项中，而相邻两项系数之比与 $a$ 无关。
+由此可将四个参数的确定归结为两个线性方程。
+
+\begin{proposition}\label{prop:fit}
+设 $x\to0$ 时
+\begin{equation}\label{eq:ABC}
+ \frac{x}{f(x)}=1+Az+Bz^2+Cz^3+O(z^4),
+ \qquad AB(2B^2-3AC)(4B^2-3AC)\ne0.
 \end{equation}
-特别地，$J(1)=1$。式 \eqref{eq:J} 右端仅通过 $u$ 依赖于 $\sigma$。
-因此，情形 $\mathrm T$ 的两行分别对应同一函数 $J$ 在 $1$ 右侧和左侧的取值。
+则存在唯一一组满足 $a(b+1)\ne0$ 的实数 $a,b,c,d$，使得
+\[
+ f(x)-\frac{ax}{b+(1+cz)^d}=O(x^9).
+\]
+其值为
+\begin{equation}\label{eq:solve}
+ c=\frac{2B^2-3AC}{AB},\qquad
+ d=\frac{4B^2-3AC}{2B^2-3AC},\qquad
+ a=\frac{4B^2-3AC}{A^2B},\qquad b=a-1.
+\end{equation}
+\end{proposition}
 
-沿曲线 $v=u^a$，算子 $\D=u\partial_u+av\partial_v$ 的作用等同于
-$u\,\dd/\dd u$。对式 \eqref{eq:J} 中的 $J$ 取对数后求导，得
+\begin{proof}
+记 $R(x)=ax/[b+(1+cz)^d]$。由 $f(x)/x\to1$ 和 $R(x)/x\to a/(b+1)\ne0$ 以及恒等式
+\[
+ \frac{x}{R(x)}-\frac{x}{f(x)}
+   =\frac{x[f(x)-R(x)]}{R(x)f(x)}
+\]
+可知，$f-R=O(x^9)$ 当且仅当左端为 $O(z^4)$。将
+\[
+ \frac{x}{R(x)}=\frac{b+1}{a}+\frac{cd}{a}z
+  +\frac{c^2d(d-1)}{2a}z^2+\frac{c^3d(d-1)(d-2)}{6a}z^3+O(z^4)
+\]
+与~\eqref{eq:ABC} 比较，得 $a=b+1$ 及 $cd=aA$。
+由于 $AB\ne0$，将二次项、三次项的系数分别除以前一项的系数，得
+\begin{equation}\label{eq:cancel}
+ cd-c=\frac{2B}{A},\qquad cd-2c=\frac{3C}{B}.
+\end{equation}
+解此关于 $c$ 与 $cd$ 的线性方程组，得
+\[
+ c=\frac{2B}{A}-\frac{3C}{B},\qquad
+ cd=\frac{4B}{A}-\frac{3C}{B}.
+\]
+由假设可知 $c$ 与 $cd$ 均非零，故 $d,a,b$ 由上式唯一确定。
+反之，将~\eqref{eq:solve} 代入 $x/R(x)$ 的展开式即得~\eqref{eq:ABC} 中的前四项。
+\end{proof}
+
+若将 $Y=x/R(x)$ 视为 $z$ 的函数，则
+\[
+ (1+cz)Y'(z)=cd\bigl(Y(z)-1\bigr)+\frac{cd}{a},\qquad Y(0)=1.
+\]
+因而命题~\ref{prop:fit} 中的构造也可视为由幂级数确定一阶微分方程近似的特例，
+参见 Hunter 和 Baker~\cite{HB}。
+
+以下固定 $p,\sigma$，简记 $F=F_{p,\sigma}$，$R=R_{p,\sigma}$，
+$b=b_p$，$c=c_p$，$d=d_p$。在~\eqref{eq:family} 中令 $t=xs$。
+对 $|z|<1$，被积函数的二项级数在 $0\le s\le1$ 上一致收敛。
+利用 $\int_0^1s^{2k}\,\dd s=1/(2k+1)$，逐项积分得
+\begin{align*}
+ \frac{F(x)}x
+ &=\int_0^1(1+zs^2)^{-p}\,\dd s\\
+ &=1-\frac p3z+\frac{p(p+1)}{10}z^2
+ -\frac{p(p+1)(p+2)}{42}z^3+O(z^4).
+\end{align*}
+由 $(F/x)(x/F)=1$，依次比较 $z,z^2,z^3$ 的系数，得
+\begin{equation}\label{eq:calcABC}
+\begin{aligned}
+ A&=\frac p3,\\
+ B&=\frac p3 A-\frac{p(p+1)}{10}=\frac{p(p-9)}{90},\\
+ C&=\frac p3 B-\frac{p(p+1)}{10}A+\frac{p(p+1)(p+2)}{42}
+    =\frac{p(-11p^2+9p+90)}{1890}.
+\end{aligned}
+\end{equation}
+特别地，
+\[
+ \frac{2B}{A}=\frac{p-9}{15},\qquad
+ \frac{3C}{B}=\frac{-11p^2+9p+90}{7(p-9)}.
+\]
+将这两个商代入~\eqref{eq:cancel}，有
+\begin{align*}
+ c&=\frac{15(-11p^2+9p+90)-7(9-p)^2}{105(9-p)}
+    =\frac{L(p)}{105(9-p)},\\
+ cd&=c+\frac{p-9}{15}=\frac{N(p)}{105(9-p)},\qquad
+ b=\frac{3cd}{p}-1.
+\end{align*}
+再由 $N(p)-35p(9-p)=72(p+1)(3-2p)$ 即得~\eqref{eq:params}。
+
+当 $0<p<39/31$ 时，$p<3/2$，故 $b>0$，且
+\[
+ 783<L(p)=783+p(261-172p)\le783+\frac{261^2}{688}<900,\qquad
+ N(p)=216+p(387-179p)>216.
+\]
+因此 $AB\ne0$，$c,cd>0$，从而~\eqref{eq:ABC} 的非退化条件成立。由命题~\ref{prop:fit}，
+\begin{equation}\label{eq:match}
+ R(x)-F(x)=O(x^9)\qquad(x\to0).
+\end{equation}
+下文还要用到
+\begin{equation}\label{eq:signs}
+ c-1=\frac{2(3-2p)(43p-27)}{105(9-p)},\qquad
+ 1-2d=\frac{3(3-2p)(39-31p)}{L(p)}.
+\end{equation}
+这两个恒等式由~\eqref{eq:params} 直接得到。
+故 $0<d<1/2$。此外，在定理~\ref{thm:main} 的 (i) 中 $c<1$，在 (ii) 中 $c>1$。
+
+\section{导数比的表示}\label{sec:transfer}
+
+直接求 $R/F$ 的导数仍须估计积分 $F$，而 $R'/F'$ 只含幂函数。
+为此，先给出单调型 L'Hospital 法则的一个特例（参见文献~\cite[引理 1]{XSC}）。
+
+\begin{lemma}\label{lem:transfer}
+设 $0<\ell\le\infty$，$R,F$ 在 $[0,\ell)$ 上连续，在 $(0,\ell)$ 上可导，
+且 $R(0)=F(0)=0$，$F'(x)\ne0$ $(0<x<\ell)$。
+若 $R'/F'$ 在 $(0,\ell)$ 上严格递增（递减），则 $R/F$ 在该区间上也严格递增（递减）。
+\end{lemma}
+
+\begin{proof}
+记 $g=R'/F'$。由导数的介值性，$F'$ 在 $(0,\ell)$ 上不变号。
+任取 $x\in(0,\ell)$，由中值定理，$F(x)=xF'(\eta)$，其中 $0<\eta<x$。
+故 $F'(x)/F(x)>0$。另一方面，由 Cauchy 中值定理，存在 $\xi\in(0,x)$ 使得
+\[
+ \frac{R(x)}{F(x)}=\frac{R(x)-R(0)}{F(x)-F(0)}=g(\xi).
+\]
+因而
+\[
+ \left(\frac RF\right)'(x)
+ =\frac{F'(x)}{F(x)}\left(g(x)-\frac{R(x)}{F(x)}\right)
+ =\frac{F'(x)}{F(x)}\bigl(g(x)-g(\xi)\bigr).
+\]
+当 $g$ 严格递增时，右端为正，严格递减时，右端为负。
+\end{proof}
+
+以下设 $p,\sigma$ 满足定理~\ref{thm:main} 的条件，$x$ 属于相应区间的内部。令
+\[
+ u=1+\sigma cx^2,\qquad P=b+u^d,\qquad W=u+c-1.
+\]
+由 $xu'=2(u-1)$ 及 $R(x)=(1+b)x/P$，得
+\begin{align*}
+ R'(x)&=(1+b)\frac{P-xd u^{d-1}u'}{P^2}\\
+ &=\frac{1+b}{P^2}\left[b+(1-2d)u^d+2du^{d-1}\right].
+\end{align*}
+令 $Q=bu+[(1-2d)u+2d]u^d$。因 $1+\sigma x^2=W/c$，有
+\begin{equation}\label{eq:G}
+ g(x)=\frac{R'(x)}{F'(x)}=G(u),\qquad
+ G(u)=\left(\frac Wc\right)^p\frac{(1+b)Q}{uP^2}.
+\end{equation}
+此时 $u,W>0$。又 $b>0$，$0<d<1/2$，故 $P,Q$ 和 $G$ 均为正。
+
+为使各项在求导后保持原有的幂次，记 $\D=u\,\dd/\dd u$，则 $\D u^\alpha=\alpha u^\alpha$。
+对~\eqref{eq:G} 中的 $G$ 取对数，再施以算子 $\D$，得
+\[
+ \frac{uG'}{G}=\frac{pu}{W}+\frac{\D Q}{Q}-1-2\frac{\D P}{P}
+ =\frac{pu}{W}+\frac{\D Q-Q}{Q}-2\frac{\D P}{P}.
+\]
+记右端通分后的分子为
 \begin{equation}\label{eq:M}
- \begin{aligned}
- M(u)&:=WQP\,\D\log J\\
-     &=\bigl[uQ+dW(\D Q-Q)\bigr]P-2dWQ\,\D P .
- \end{aligned}
+ M(u)=puQP+W\big[(\D Q-Q)P-2Q\D P\big].
 \end{equation}
-因此，只要 $u,W>0$，$M(u)$ 与 $J'(u)$ 就同号。
-即使 $W\le 0$，仍可用式 \eqref{eq:M} 的第二行定义 $M(u)$，从而将其定义域延拓至所有 $u>0$。
+结合 $xu'=2(u-1)$，可得
+\begin{equation}\label{eq:bridge}
+ \frac{uG'(u)}{G(u)}=\frac{M(u)}{WQP},\qquad
+ g'(x)=\frac{2G(u)}{xuWQP}(u-1)M(u).
+\end{equation}
+故 $g'(x)$ 与 $(u-1)M(u)$ 同号。注意~\eqref{eq:M} 在整个正半轴上均有定义，
+即使 $W=0$，仍可用该式计算 $M$ 的值。
 
-\section{三重根与系数的变号次数}
-
-\begin{lemma}\label{lem:contact}
-$u=1$ 是函数 $M$ 的三阶零点。在 $1$ 的充分小的右邻域内，
-情形 $\mathrm S$ 下 $M$ 为负，情形 $\mathrm T$ 下 $M$ 为正。
-\end{lemma}
-
-\begin{proof}
-将 $R(x)$ 写成 $x r(z)$，其中
+令 $v=u^d$，则 $P=b+v$，$Q=bu+(1-2d)uv+2dv$。由于 $\D(bu)=bu$，
 \[
- r(z)=\frac{A+B}{A+B(1+cz)^a}=\sum_{n\ge0}r_n z^n .
+ \D P=dv,\qquad \D Q-Q=d(1-2d)uv+2d(d-1)v.
 \]
-上述幂级数在原点的某个邻域内收敛。两边同乘分母并比较同次幂的系数，得到递推式
+记 $B_0=(\D Q-Q)P-2Q\D P$。分别展开，有
+\begin{align*}
+ puQP&=pb^2u^2+2pb(1-d)u^2v+p(1-2d)u^2v^2\\
+ &\quad +2pbd\,uv+2pd\,uv^2,\\
+ B_0&=2bd(d-1)v-2d(d+1)v^2\\
+ &\quad-bd(1+2d)uv-d(1-2d)uv^2.
+\end{align*}
+在 $M=puQP+uB_0+(c-1)B_0$ 中，$uv$ 的系数为
 \[
- r_0=1,\qquad
- r_n=-\frac{B}{A+B}\sum_{j=1}^n\binom aj c^j r_{n-j}\quad(n\ge1).
+ 2pbd+2bd(d-1)-bd(1+2d)(c-1).
 \]
-由 $R'(x)=r(z)+2zr'(z)$ 可知，$R'(x)-f'(x)$ 的展开式中
-$z^n$ 的系数为 $(2n+1)r_n-\binom{-1/d}{n}$。
-记 $K=9r_4-\binom{-1/d}{4}$。由递推式算得
-\begin{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}crrrrr@{}}
-\toprule
-情形 & $r_1$ & $r_2$ & $r_3$ & $r_4$ & $K$\\
-\midrule
-$\mathrm S$ & $-1/6$ & $3/40$ & $-5/112$ & $242329/7996800$ & $-59/83300$\\
-$\mathrm T$ & $-1/3$ & $1/5$ & $-1/7$ & $409/3675$ & $2/1225$\\
-\bottomrule
-\end{tabular}
-\end{center}
-在两种情形下，$R'(x)-f'(x)$ 的常数项至三次项均为零。
-由 $z=(u-1)/c$ 和 $f'(0)=1$，得到
-\[
- R'(x)-f'(x)=Kz^4+O(z^5),\qquad
- \log J(u)=\frac{dK}{c^4}(u-1)^4+O((u-1)^5).
-\]
-这两个式子分别是 $z=0$ 和 $u=1$ 附近的解析展开式。
-对后一展开式逐项求导，在式 \eqref{eq:M} 中代入 $W(1)=c$ 和 $P(1)=Q(1)=A+B$，得到
-\[
- M(u)=\frac{4dK(A+B)^2}{c^3}(u-1)^3+O((u-1)^4).
-\]
-两种情形下 $K$ 的值均非零，且符号相反，故结论成立。
-\end{proof}
-
-\begin{lemma}\label{lem:sign}
-在情形 $\mathrm S$ 下，当 $0<u<1$ 时，$M(u)>0$。
-在情形 $\mathrm T$ 下，当 $0<u<1$ 时，$M(u)<0$，当 $u>1$ 时，$M(u)>0$。
-\end{lemma}
-
-\begin{proof}
-令 $h=c-1$。展开式 \eqref{eq:M} 时用到以下两个恒等式。
-\[
- \D P=aBv,\qquad
- \D Q-Q=Bv\bigl[aq u+2a(a-1)\bigr].
-\]
-下表每行的前三列相乘即为 $M$ 展开式中的一项。
-最后两列列出代入两组参数后各项系数的符号。
+同理，合并其余各项，并令 $v=u^d$，得
+\begin{equation}\label{eq:power}
+ M(u)=\sum_{j=1}^7 A_j u^{\lambda_j},
+\end{equation}
+其中各项的指数和系数列于下表。
+\par\nopagebreak
 \begin{center}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}cclcc@{}}
+\begin{tabular}{@{}cccl@{}}
 \toprule
-单项式 & 正因子 & 其余因子 & $\mathrm S$ & $\mathrm T$\\
+$j$ & 单项式 & $\lambda_j$ & 系数 $A_j$\\
 \midrule
-$v$     & $AB$  & $-2da(1-a)h$                          & $+$ & $-$\\
-$v^2$   & $B^2$ & $-2da(1+a)h$                          & $+$ & $-$\\
-$uv$    & $AB$  & $2a-da[2(1-a)+(1+2a)h]$               & $-$ & $+$\\
-$uv^2$  & $B^2$ & $2a-da[2(1+a)+qh]$                    & $-$ & $-$\\
-$u^2$   & $A^2$ & $1$                                   & $+$ & $+$\\
-$u^2v$  & $AB$  & $1+q-da(1+2a)$                        & $-$ & $+$\\
-$u^2v^2$& $B^2$ & $q(1-da)$                             & $+$ & $+$\\
+1 & $v$ & $d$ & $2bd(c-1)(d-1)$\\
+2 & $v^2$ & $2d$ & $-2d(c-1)(d+1)$\\
+3 & $uv$ & $1+d$ & $bd[2(p+d-1)-(1+2d)(c-1)]$\\
+4 & $uv^2$ & $1+2d$ & $d[2(p-d-1)-(1-2d)(c-1)]$\\
+5 & $u^2$ & $2$ & $b^2p$\\
+6 & $u^2v$ & $2+d$ & $b[2p(1-d)-d(1+2d)]$\\
+7 & $u^2v^2$ & $2+2d$ & $(p-d)(1-2d)$\\
 \bottomrule
 \end{tabular}
 \end{center}
-例如，倒数第二项的系数除以 $AB$ 后，在情形 $\mathrm S$ 下为
-$-1146757/3031081$，在情形 $\mathrm T$ 下为 $813/11881$。
-表中各行的次序对计数至关重要。由于 $0<a<1/2$，有
+由 $0<d<1/2$ 知
 \[
- a<2a<1+a<1+2a<2<2+a<2+2a.
+ d<2d<1+d<1+2d<2<2+d<2+2d.
 \]
-将 $a$ 写成 $\ell/k$，其中 $\ell,k$ 为正整数。令 $u=t^k$，则 $v=t^\ell$，
-故 $F(t)=M(t^k)$ 是关于 $t$ 的多项式，表中各项恰按次数从低到高排列。
-映射 $t\mapsto t^k$ 在 $1$ 处的导数为 $k>0$，因此这一代换保持了 $1$ 处零点的重数。
+因而表中各项已按指数严格递增的次序排列。
 
-由笛卡尔符号法则 \cite{Wang}，按重数计算，$F$ 的正根个数不超过其非零系数的变号次数。
-情形 $\mathrm T$ 下共有三次变号。由引理~\ref{lem:contact}，$1$ 已是三重根，
-故 $F$ 没有其他正根。于是 $F$ 在 $1$ 左右两侧邻近处的符号分别保持到整个 $(0,1)$ 和 $(1,\infty)$ 上。
+\section{主定理的证明}\label{sec:count}
 
-情形 $\mathrm S$ 下共有四次变号。由引理~\ref{lem:contact}，在充分靠近 $1$ 时，
-$F$ 在 $1$ 的左侧为正，在右侧为负。又因最高次项系数为正，$F$ 在 $(1,\infty)$ 内至少还有一个零点。
-连同 $1$ 处的三重根，正根的个数已达到上界。因此 $F$ 在 $(0,1)$ 内无零点，
-从而在该区间内恒正。换回变量 $u$ 即得结论。
+\subsection{正零点的个数}
+
+为估计 $M$ 的正零点总重数，采用下述实指数形式的 Descartes 符号法则
+（参见 Jameson~\cite{Jameson}）。为完整起见，给出其证明。
+
+\begin{lemma}\label{lem:desc}
+设 $H(u)=\sum_{j=1}^n a_j u^{\mu_j}$，其中 $\mu_1<\cdots<\mu_n$ 为实数，
+$a_1,\ldots,a_n$ 为不全为零的实数。记 $Z(H)$ 为 $H$ 的正零点总重数，
+$V(H)$ 为系数序列删去零项后的变号次数。则 $Z(H)\le V(H)$。
+\end{lemma}
+
+\begin{proof}
+略去零项。最低次项和最高次项分别决定 $H$ 在 $0$ 的右邻域及充分大的 $u$ 处的符号，
+故其正零点均落在 $(0,\infty)$ 的某个紧子区间内。由于 $H$ 实解析且不恒为零，$Z(H)$ 有限。
+
+对项数 $n$ 施行归纳。$n=1$ 时结论显然。设 $n\ge2$ 且结论对 $n-1$ 项成立。令
+\[
+ K(u)=u^{-\mu_1}H(u),\qquad
+ K'(u)=\sum_{j=2}^n(\mu_j-\mu_1)a_j u^{\mu_j-\mu_1-1}.
+\]
+因 $u^{-\mu_1}>0$，故 $Z(K)=Z(H)$。又 $V(K')$ 等于 $a_2,\ldots,a_n$ 的变号次数，
+且由归纳假设有 $Z(K')\le V(K')$。
+
+不妨设 $K$ 有互异正零点 $u_1<\cdots<u_m$，重数分别为 $k_1,\ldots,k_m$。
+每个重数 $k_i\ge2$ 的零点 $u_i$ 也是 $K'$ 的 $k_i-1$ 重零点。
+再对每个 $[u_i,u_{i+1}]$ 应用 Rolle 定理，得
+\[
+ Z(K')\ge (m-1)+\sum_{i=1}^m(k_i-1)=Z(K)-1.
+\]
+若 $a_1a_2<0$，则 $V(K')=V(H)-1$，从而 $Z(H)\le V(K')+1=V(H)$。
+
+若 $a_1a_2>0$，不妨设 $a_1,a_2$ 均为正。由 $K(0^+)=a_1$ 及 $K'$ 最低次项的系数为正，
+可取 $\varepsilon\in(0,u_1)$ 使 $K(\varepsilon)>0$ 及 $K'(\varepsilon)>0$。
+由中值定理，存在 $\xi\in(\varepsilon,u_1)$ 使
+\[
+ K'(\xi)=\frac{-K(\varepsilon)}{u_1-\varepsilon}<0.
+\]
+因而 $K'$ 在 $(\varepsilon,\xi)$ 内尚有一个零点。此零点位于 $u_1$ 左侧，
+故 $Z(K')\ge Z(K)$。于是 $Z(H)\le Z(K')\le V(K')=V(H)$。
 \end{proof}
 
-\section{比值的单调性与最优界}
+\begin{lemma}\label{lem:budget}
+在定理~\ref{thm:main} 的条件 {\rm (i)} 下，$Z(M)\le4$，在条件 {\rm (ii)} 下，$Z(M)\le3$。
+\end{lemma}
+
+\begin{proof}
+由~\eqref{eq:power} 的系数表，$A_5=b^2p>0$，而 $A_1,A_2$ 均与 $c-1$ 异号。
+以下用 $*$ 表示符号未定的系数，亦允许其为零。
+
+在 (i) 中，$c<1$，故系数的符号依次为
+\[
+ (+,\ +,\ *,\ *,\ +,\ *,\ *).
+\]
+从 $A_2$ 到 $A_5$ 首尾同号，变号次数为偶数，至多为 $2$。
+计入 $A_6,A_7$，得 $V(M)\le4$。
+
+在 (ii) 中，$c>1$ 且 $p>d$，故 $A_7=(p-d)(1-2d)>0$。
+下证 $A_6>0$。若 $p\ge1$，则 $2p(1-d)>1>d(1+2d)$。
+若 $19/20\le p<1$，则 $d=N(p)/L(p)>216/900>1/20$，因而 $p+1+d>2$。
+又由~\eqref{eq:signs}，
+\[
+ 1-2d=\frac{3(3-2p)(39-31p)}{L(p)}>\frac{24}{900}=\frac{2}{75}.
+\]
+故
+\[
+ \frac{A_6}{b}
+ =p-1+(1-2d)(p+1+d)>-\frac1{20}+\frac4{75}=\frac1{300}>0.
+\]
+此时系数的符号依次为 $(-,-,*,*,+,+,+)$，故 $V(M)\le3$。
+分别应用引理~\ref{lem:desc} 即得结论。
+\end{proof}
+
+\subsection{广义多项式在 \texorpdfstring{$u=1$}{u=1} 处的零点重数}
+
+\begin{lemma}\label{lem:three}
+在定理~\ref{thm:main} 的条件下，$M(1)=M'(1)=M''(1)=0$，且
+\begin{equation}\label{eq:third}
+ M'''(1)=3bd^2(1-d)\big[(9d-3)c-1\big].
+\end{equation}
+特别地，在 {\rm (i)} 中，$M'''(1)<0$。
+\end{lemma}
+
+\begin{proof}
+由于 $R$ 与 $F$ 均为原点附近的奇解析函数，由~\eqref{eq:match}，存在常数 $K$ 使
+\[
+ R(x)-F(x)=Kx^9+O(x^{11}).
+\]
+对收敛的 Taylor 级数逐项求导，并利用 $F'(x)=1+O(x^2)$，有
+\[
+ G(u)-1=\frac{R'-F'}{F'}=9Kx^8+O(x^{10}).
+\]
+以 $(u-1)^4=c^4x^8$ 代入，得
+\[
+ G(u)=1+\frac{9K}{c^4}(u-1)^4+O((u-1)^5).
+\]
+这里 $W(1)=c>0$，$P(1)=Q(1)=1+b>0$，故由~\eqref{eq:G} 知 $G$ 在 $1$ 处解析。
+因此上式虽由单侧极限所得，仍唯一确定 $G$ 在 $1$ 处的前五个 Taylor 系数。
+由~\eqref{eq:bridge} 即得
+\begin{equation}\label{eq:contact}
+ M(u)=\frac{uWQP}{G(u)}G'(u)
+     =\frac{36K(1+b)^2}{c^3}(u-1)^3+O((u-1)^4).
+\end{equation}
+从而 $M(1)=M'(1)=M''(1)=0$。
+
+为计算三阶导数，令 $J(u)=u^{-2d}M(u)$。由~\eqref{eq:contact}，$J(1)=J'(1)=J''(1)=0$，
+故对 $M(u)=u^{2d}J(u)$ 应用乘积求导公式，得 $M'''(1)=J'''(1)$。
+由~\eqref{eq:power}，
+\[
+ J(u)=A_2+A_4u+A_7u^2+A_1u^{-d}+A_3u^{1-d}+A_5u^{2-2d}+A_6u^{2-d}.
+\]
+前三项的三阶导数均为零，余下四项给出
+\begin{align*}
+ M'''(1)={}&-d(1+d)(2+d)A_1+d(1-d)(1+d)A_3\\
+           &-4d(1-d)(1-2d)A_5-d(1-d)(2-d)A_6.
+\end{align*}
+代入各项系数，得
+\begin{align*}
+ \frac{M'''(1)}{bd(1-d)}
+  ={}&2d(1+d)(2+d)(c-1)\\
+     &+d(1+d)[2(p+d-1)-(1+2d)(c-1)]\\
+     &-4bp(1-2d)-(2-d)[2p(1-d)-d(1+2d)]\\
+  ={}&3d(1+d)(c-1)+3d^2-4p(1+b)(1-2d).
+\end{align*}
+由命题~\ref{prop:fit} 证明中的一次项系数关系 $cd/(1+b)=A=p/3$，有 $p(1+b)=3cd$。
+代入上式，右端化为
+\[
+ 3d\big[(1+d)(c-1)+d-4c(1-2d)\big]=3d\big[(9d-3)c-1\big],
+\]
+即得~\eqref{eq:third}。又由~\eqref{eq:params}，
+\[
+ (9d-3)c-1=\frac{9N(p)-3L(p)-105(9-p)}{105(9-p)}
+ =-\frac{73p^2-187p+90}{7(9-p)}.
+\]
+令 $h(p)=73p^2-187p+90$。在 $[0,27/43]$ 上，$h'(p)=146p-187<0$，
+故 $h(p)\ge h(27/43)=2520/1849>0$。于是 (i) 中 $M'''(1)<0$。
+\end{proof}
+
+\subsection{导数比的单调性}
 
 \begin{proof}[定理~\ref{thm:main} 的证明]
-令 $g(x)=R'(x)/f'(x)=J(u)^{1/d}$。在所考察的各个开区间上，$J$ 均为正。
-在情形 $\mathrm S$ 下，随着 $x$ 增大，$u$ 从 $1$ 递减并趋于 $1-c$。
-由引理~\ref{lem:sign} 和式 \eqref{eq:M} 可知 $J'(u)>0$，故 $g$ 严格递减。
-对于 $\arctan$，$u>1$ 且随 $x$ 增大而增大，此时 $J'(u)>0$。
-对于 $\atanh$，$u<1$ 且随 $x$ 增大而减小，此时 $J'(u)<0$。
-因此，在情形 $\mathrm T$ 的两种情况下，$g$ 均严格递增。
-
-利用 $R(0)=f(0)=0$ 和 $f'>0$，对比值求导得
+在 (i) 中，$0<x<1$ 对应于 $u_0<u<1$，其中 $u_0=1-c>0$。
+由于 $W(u_0)=0$，由~\eqref{eq:M} 得
 \[
- \left(\frac{R}{f}\right)'(x)
- =\frac{f'(x)}{f(x)^2}
-   \int_0^x \bigl(g(x)-g(y)\bigr)f'(y)\,\dd y .
+ M(u_0)=pu_0Q(u_0)P(u_0)>0.
 \]
-当 $0<y<x$ 时，被积函数恒正或恒负。因此 $R/f$ 与 $g$ 具有相同的严格单调性。
-由 $R'(0)=f'(0)=1$ 可知，当 $x\to0^+$ 时，三个比值都趋于 $1$。
+另一方面，由引理~\ref{lem:three}，当 $u<1$ 且充分接近 $1$ 时，
+\[
+ M(u)=\frac{M'''(1)}{6}(u-1)^3+O((u-1)^4)>0.
+\]
+若 $M$ 在 $(u_0,1)$ 内有零点，则由 $Z(M)\le4$ 及 $1$ 是三重零点知，
+该区间内恰有一个零点，且为单零点。于是 $M$ 在此处变号，与其在区间两端附近均为正矛盾。
+故 $M(u)>0$ $(u_0<u<1)$。因 $u-1<0$，由~\eqref{eq:bridge} 得 $g'(x)<0$。
 
-反正弦与反双曲正切对应的比值分别可连续延拓至 $x=1$ 和 $x=\xstar$。
-对任意内点 $x$，在 $x$ 与右端点之间取一点 $y$。
-由严格单调性，比值在 $x$ 与 $y$ 处已有严格的大小关系。
-再由单调性和连续性，比值在 $y$ 处与右端点处满足同一方向的弱不等式。
-合并两式可知，比值在 $x$ 与右端点处的大小关系仍然严格，整个论证无须在端点处求导。
+在 (ii) 中，由引理~\ref{lem:budget} 和~\ref{lem:three}，$1$ 是 $M$ 的唯一正零点，重数为 $3$。
+由~\eqref{eq:power} 及其首末两项的系数可知
+\[
+ \lim_{u\to0^+}\frac{M(u)}{u^d}=A_1<0,\qquad
+ \lim_{u\to\infty}\frac{M(u)}{u^{2+2d}}=A_7>0.
+\]
+故 $M$ 在 $(0,1)$ 上为负，在 $(1,\infty)$ 上为正。
+当 $\sigma=-1$ 时，$0<u<1$，当 $\sigma=1$ 时，$u>1$。
+两种情形均有 $(u-1)M(u)>0$，由~\eqref{eq:bridge} 得 $g'(x)>0$。
+
+记 $r=R/F$。由于 $R(0)=F(0)=0$ 且 $F'>0$，引理~\ref{lem:transfer} 表明，
+$r$ 在 (i) 中严格递减，在 (ii) 中严格递增。又
+\[
+ \lim_{x\to0^+}\frac{R(x)}{F(x)}=\frac{R'(0)}{F'(0)}=1.
+\]
+故在 (i) 中 $r(x)<r(x/2)\le1$，在 (ii) 中 $r(x)>r(x/2)\ge1$。
+乘以 $F(x)>0$ 即得各开区间上的不等式。
+
+最后考虑有限右端点 $\ell$。在 (i) 中，$\ell=1$，由 $p<1$ 及
+$(1-t^2)^{-p}\le(1-t)^{-p}$ 知 $F(1)$ 收敛，此时 $1-c>0$。
+在 (ii) 中，若 $\sigma=-1$，则 $\ell=1/\sqrt c<1$，且 $R$ 的分母在 $\ell$ 处等于 $b>0$。
+故两种情形下 $r$ 均可连续延拓至 $\ell$。
+任取 $0<x<y<\ell$，在递减情形下有 $r(x)>r(y)\ge r(\ell)$，在递增情形下不等号反向。
+因此，严格单调性及相应的严格不等式在计入右端点后仍成立。
 \end{proof}
 
-\begin{corollary}\label{cor:range}
-下列不等式中的常数分别为相应比值的下确界和上确界，因而均为最优常数。
+\section{三个猜想及相应的最佳常数}\label{sec:cases}
+
+记 $r_j=R_j/f_j$ $(j=1,2,3)$。定理~\ref{thm:main} 在 $p=1/2$ 和 $p=1$ 时给出如下结果。
+
+\begin{corollary}\label{cor:cases}
+$r_1$ 在 $(0,1]$ 上严格递减，$r_2$ 在 $(0,\infty)$ 上严格递增，
+$r_3$ 在 $(0,\xstar]$ 上严格递增。其值域分别为
 \begin{align*}
- \frac{2\Rsin(1)}{\pi}
- &\le \frac{\Rsin(x)}{\arcsin x}<1
- &&(0<x\le1),\\[3pt]
- 1&<\frac{\Rhyp(x)}{\atanh x}
- \le \frac{53\xstar}{18\atanh \xstar}
- &&(0<x\le\xstar).
+ r_1\bigl((0,1]\bigr)&=\left[\frac{2R_1(1)}{\pi},1\right),\\
+ r_2\bigl((0,\infty)\bigr)&=(1,\infty),\\
+ r_3\bigl((0,\xstar]\bigr)&=\left(1,\frac{53\xstar}{18\atanh \xstar}\right].
 \end{align*}
-比值 $\Rtan(x)/\arctan x$ 在 $(0,\infty)$ 上的值域为 $(1,\infty)$。
+特别地，猜想~\eqref{eq:c1}--\eqref{eq:c3} 均成立，且~\eqref{eq:c1} 和~\eqref{eq:c3}
+分别在 $x=1$ 和 $x=\xstar$ 处仍成立。
 \end{corollary}
 
 \begin{proof}
-将两个有限右端点分别代入相应的比值，并注意到 $\Rhyp(\xstar)=53\xstar/18$，即得两个端点处的极值。
-对余下的比值，由式 \eqref{eq:models} 和 $\arctan x\to\pi/2$ 可得
+当 $p=1/2$ 时，由~\eqref{eq:calcABC} 得
 \[
- \frac{\Rtan(x)}{\arctan x}
- \sim \frac{106}{35\pi}\left(\frac{105}{109}\right)^{53/109}
-          x^{3/109}\qquad(x\to\infty).
+ A=\frac16,\quad B=-\frac{17}{360},\quad C=\frac{367}{15120},
+ \qquad \frac{2B}{A}=-\frac{17}{30},\quad \frac{3C}{B}=-\frac{367}{238}.
 \]
-结合连续性、定理~\ref{thm:main} 以及三个比值在原点处的右极限，即得结论。
+解~\eqref{eq:cancel} 得 $c=1741/1785$ 及 $cd=1459/3570$。因而
+\[
+ d=\frac{1459}{3482},\qquad a=\frac{cd}{A}=\frac{1459}{595},\qquad b=\frac{864}{595}.
+\]
+取 $\sigma=-1$ 即得 $F=f_1$ 和 $R=R_1$。因 $1/2<27/43$，由定理~\ref{thm:main} (i) 知 $r_1$ 严格递减。
+
+当 $p=1$ 时，~\eqref{eq:cancel} 化为 $cd-c=-8/15$ 及 $cd-2c=-11/7$，从而
+\[
+ c=\frac{109}{105},\qquad cd=\frac{53}{105},\qquad
+ d=\frac{53}{109},\qquad a=\frac{53}{35},\qquad b=\frac{18}{35}.
+\]
+取 $\sigma=1$ 和 $\sigma=-1$ 分别得 $(F,R)=(f_2,R_2)$ 和 $(F,R)=(f_3,R_3)$。
+此时 $1/\sqrt c=\xstar$。因 $19/20\le1<39/31$，由定理~\ref{thm:main} (ii) 知 $r_2$ 和 $r_3$ 均严格递增。
+
+三个比值在原点的右极限均为 $1$。又 $\arcsin 1=\pi/2$，$R_3(\xstar)=53\xstar/18$，
+而当 $x\to\infty$ 时，$\arctan x\to\pi/2$，故
+\[
+ \frac{R_2(x)}{\arctan x}\sim
+ \frac{106}{35\pi}\left(\frac{105}{109}\right)^{53/109}
+ x^{3/109}\longrightarrow\infty.
+\]
+由连续性及上述单调性即得三个比值的值域。
 \end{proof}
 
+因此，当 $j=1,3$ 时，在不等式 $m_j f_j(x)\le R_j(x)\le M_j f_j(x)$ 中，
+$m_j$ 的最大值和 $M_j$ 的最小值分别为对应值域的下确界和上确界。
+对 $j=2$，最佳下界常数为 $1$，不存在有限的上界常数 $M_2$。
+
+\section{一致相对误差}\label{sec:apply}
+
+在定理~\ref{thm:main} 所给的区间内任取有限的 $X>0$。
+对于近似式 $\lambda R$，记其在 $(0,X]$ 上的一致相对误差为
+\[
+ E_X(\lambda)=\sup_{0<x\le X}\left|\lambda\frac{R(x)}{F(x)}-1\right|.
+\]
+
+\begin{proposition}\label{prop:error}
+设 $\rho=R(X)/F(X)$。则 $E_X(1)=|\rho-1|$，且 $E_X$ 在 $(0,\infty)$ 上有唯一最小值点 $\lambda_*$，满足
+\begin{equation}\label{eq:best}
+ \lambda_*=\frac{2}{1+\rho},\qquad
+ \min_{\lambda>0} E_X(\lambda)=\frac{|1-\rho|}{1+\rho}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+由定理~\ref{thm:main}，$R/F$ 在 $(0,X]$ 上的值域的闭包是以 $1,\rho$ 为端点的闭区间。
+函数 $s\mapsto|\lambda s-1|$ 连续且凸，故
+\[
+ E_X(\lambda)=\max\{|\lambda-1|,|\lambda\rho-1|\}.
+\]
+取 $\lambda=1$ 即得第一式。对任意 $\lambda>0$，由三角不等式，
+\[
+ |1-\rho|=|(\lambda\rho-1)-\rho(\lambda-1)|
+ \le|\lambda\rho-1|+\rho|\lambda-1|\le(1+\rho)E_X(\lambda).
+\]
+由于 $\rho>0$ 且 $\rho\ne1$，上式中两个不等号同时取等当且仅当
+$\lambda\rho-1=-(\lambda-1)$，即 $\lambda=2/(1+\rho)$。这就证明了~\eqref{eq:best} 及最小值点的唯一性。
+\end{proof}
+
+以 $f_1(x)=\arcsin x$ 为例。取 $X=1/2$，由 $\arcsin(1/2)=\pi/6$ 得
+\[
+ \rho=\frac{6R_1(1/2)}{\pi}
+ =\frac{4377}{\pi[864+595(1-1741/7140)^{1459/3482}]}
+ \approx0.999999450732.
+\]
+由推论~\ref{cor:cases}，
+\[
+ \rho\,\arcsin x\le R_1(x)<\arcsin x,\qquad 0<x\le1/2.
+\]
+相应地，
+\[
+ E_{1/2}(1)\approx5.49\times10^{-7},\qquad
+ E_{1/2}(\lambda_*)\approx2.75\times10^{-7},\qquad
+ \lambda_*\approx1.000000274634.
+\]
+因 $\lambda_*>1$ 而 $\lambda_*\rho<1$，$\lambda_*R_1$ 在原点的右邻域内大于 $\arcsin x$，
+在 $x=1/2$ 处则小于 $\arcsin x$。故最优常数因子虽减小了一致相对误差，却不再保持原来的单侧估计。
+对 $f_2(x)=\arctan x$，由 $r_2(x)\to\infty$ 可知，任意 $\lambda>0$ 均有
+$\lim_{X\to\infty}E_X(\lambda)=\infty$。
+
+\Needspace{13\baselineskip}
 \begin{thebibliography}{9}
-\bibitem{Malesevic}
-B.~J. Male\v{s}evi\'c,
-\href{https://files.ele-math.com/articles/mia-10-49.pdf}{An application
-of $\lambda$-method on inequalities of Shafer--Fink's type},
-\emph{Math. Inequal. Appl.} \textbf{10} (2007), 529--534.
-
-\bibitem{Wang}
-X.~Wang,
-A simple proof of Descartes's rule of signs,
-\emph{Amer. Math. Monthly} \textbf{111} (2004), 525--526.
-
 \bibitem{XSC}
 S.-W. Xu, J.-L. Sun and C.-P. Chen,
-New Shafer--Fink type inequalities for inverse trigonometric,
-inverse hyperbolic and arc lemniscate functions,
+\href{https://doi.org/10.2298/AADM250324010X}{New Shafer--Fink type inequalities for inverse trigonometric, inverse hyperbolic and arc lemniscate functions},
 \emph{Appl. Anal. Discrete Math.} \textbf{20} (2026), 81--102.
-\href{https://doi.org/10.2298/AADM250324010X}{doi:10.2298/AADM250324010X}.
+
+\bibitem{HB}
+D.~L. Hunter and G.~A. Baker, Jr.,
+\href{https://doi.org/10.1103/PhysRevB.19.3808}{Methods of series analysis. III. Integral approximant methods},
+\emph{Phys. Rev. B} \textbf{19} (1979), 3808--3821.
+
+\bibitem{Jameson}
+G.~J.~O. Jameson,
+\href{https://doi.org/10.1017/S0025557200179628}{Counting zeros of generalised polynomials: Descartes' rule of signs and Laguerre's extensions},
+\emph{Math. Gaz.} \textbf{90} (2006), 223--234.
 \end{thebibliography}
 \end{document}
+
+

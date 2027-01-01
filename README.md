@@ -1,67 +1,44 @@
-# Three Shafer–Fink Conjectures of Xu, Sun and Chen
+# Proofs and Extensions of Three Shafer–Fink Type Conjectures
 
-**Identical** · 30 December 2026 · Mathematical preprint
+**三个 Shafer–Fink 型猜想的证明及推广**
 
-**[Read in English (PDF)](./Three-Shafer-Fink-Conjectures.pdf)** · **[阅读中文版（PDF）](./Three-Shafer-Fink-Conjectures-zh.pdf)**
+Identical · v1.0 · 1 January 2027 · Mathematical preprint
 
-[English LaTeX source](./Three-Shafer-Fink-Conjectures.tex) · [中文 LaTeX 源文件](./Three-Shafer-Fink-Conjectures-zh.tex) · [Guide to the proof](#guide-to-the-proof) · [中文摘要](#中文摘要) · [Build instructions](#build-instructions)
+| Language | Manuscript | LaTeX source |
+| --- | --- | --- |
+| 中文 | [阅读论文（PDF）](./Three-Shafer-Fink-Conjectures-zh.pdf) | [中文源文件](./Three-Shafer-Fink-Conjectures-zh.tex) |
+| English | [Read the paper (PDF)](./Three-Shafer-Fink-Conjectures.pdf) | [English source](./Three-Shafer-Fink-Conjectures.tex) |
 
-> **AI Use Disclosure**  
-> ChatGPT (OpenAI) was used for literature searches, mathematical reasoning, proof generation and manuscript preparation. The manuscript has not been peer reviewed.
+## Main result
 
-## Abstract
-
-How far can a local approximation predict a global inequality? Xu, Sun and Chen matched the Maclaurin series of three inverse functions through degree seven. They conjectured that one approximation stays below its target and the other two stay above theirs throughout the proposed intervals.
-
-This preprint proves [Conjectures 1–3 of Xu, Sun and Chen](https://doi.org/10.2298/AADM250324010X) by establishing strict monotonicity of the three approximation ratios. Both inequalities with a finite right endpoint remain strict there.
-
-## Main results
-
-Write $x_\ast=\sqrt{105/109}$. The three approximations are
+We prove [Conjectures 1–3 of Xu, Sun and Chen](https://doi.org/10.2298/AADM250324010X) as special cases of a monotonicity theorem for the ratio of an approximant to a binomial integral. Put
 
 $$
-\begin{aligned}
-R_{\mathrm s}(x)&=\frac{1459x}{864+595(1-\frac{1741}{1785}x^2)^{1459/3482}},\\
-R_{\mathrm t}(x)&=\frac{53x}{18+35(1+\frac{109}{105}x^2)^{53/109}},\\
-R_{\mathrm h}(x)&=\frac{53x}{18+35(1-\frac{109}{105}x^2)^{53/109}}.
-\end{aligned}
+F_{p,\sigma}(x)=\int_0^x(1+\sigma t^2)^{-p}\,dt,\qquad
+R_{p,\sigma}(x)=\frac{(1+b_p)x}{b_p+(1+\sigma c_px^2)^{d_p}}.
 $$
 
-Each ratio tends to $1$ as $x\to0^+$. The direction of monotonicity therefore determines the inequality.
+The condition $R_{p,\sigma}(x)-F_{p,\sigma}(x)=O(x^9)$ at the origin determines the three parameters in the ranges below.
 
-| Inequality | Interval | Behavior of the approximation divided by the target |
-| --- | --- | --- |
-| $R_{\mathrm s}(x)<\arcsin x$ | $(0,1]$ | Strictly decreasing |
-| $\arctan x<R_{\mathrm t}(x)$ | $(0,\infty)$ | Strictly increasing |
-| $\operatorname{arctanh}x<R_{\mathrm h}(x)$ | $(0,x_\ast]$ | Strictly increasing |
+| Range of $p$ | $\sigma$ | Interval | $R_{p,\sigma}/F_{p,\sigma}$ |
+| --- | --- | --- | --- |
+| $0<p<27/43$ | $-1$ | $(0,1]$ | Strictly decreasing |
+| $19/20\le p<39/31$ | $+1$ | $(0,\infty)$ | Strictly increasing |
+| $19/20\le p<39/31$ | $-1$ | $(0,1/\sqrt{c_p}]$ | Strictly increasing |
 
-**Sharp bounds.** The first ratio attains its minimum at $1$, and the third attains its maximum at $x_\ast$. The second ratio takes every value in $(1,\infty)$. In particular, the approximation to $\arctan x$ has no finite uniform upper bound relative to $\arctan x$ on the positive half-line.
-
-## Guide to the proof
-
-The derivative ratios for the inverse tangent and inverse hyperbolic tangent reduce to the same function on opposite sides of $1$. This leaves two polynomials, each with only seven nonzero terms. In both cases the local approximation forces a triple root at $1$. Descartes' rule of signs then leaves room for at most one further positive root.
-
-| Step | English source | 中文源文件 |
-| --- | --- | --- |
-| Approximations and main theorem | [Theorem 1](./Three-Shafer-Fink-Conjectures.tex#L57-L78) | [定理 1](./Three-Shafer-Fink-Conjectures-zh.tex#L70-L90) |
-| Reduction to two derivative ratios | [Section 2](./Three-Shafer-Fink-Conjectures.tex#L86-L132) | [第 2 节](./Three-Shafer-Fink-Conjectures-zh.tex#L98-L143) |
-| Contact at zero and the triple root | [Lemma 2](./Three-Shafer-Fink-Conjectures.tex#L136-L181) | [引理 2](./Three-Shafer-Fink-Conjectures-zh.tex#L147-L188) |
-| Coefficient signs and positive roots | [Lemma 3](./Three-Shafer-Fink-Conjectures.tex#L183-L236) | [引理 3](./Three-Shafer-Fink-Conjectures-zh.tex#L190-L237) |
-| Monotonicity and endpoint arguments | [Proof of Theorem 1](./Three-Shafer-Fink-Conjectures.tex#L240-L264) | [定理 1 的证明](./Three-Shafer-Fink-Conjectures-zh.tex#L241-L263) |
-| Exact ranges and sharp constants | [Corollary 4](./Three-Shafer-Fink-Conjectures.tex#L266-L291) | [推论 4](./Three-Shafer-Fink-Conjectures-zh.tex#L265-L287) |
+These ranges are sufficient. We do not claim that they are optimal. The ratios tend to one at the origin. The cases $(p,\sigma)=(1/2,-1),(1,1),(1,-1)$ give a lower bound for the inverse sine and upper bounds for the inverse tangent and inverse hyperbolic tangent, respectively.
 
 ## 中文摘要
 
-**Xu、Sun 和 Chen 的三个 Shafer–Fink 型猜想**
+本文证明 Xu、Sun 和 Chen 关于反正弦、反正切和反双曲正切函数的三个猜想，并将其推广至一类二项积分。证明利用原点处的九阶误差，确定一个广义多项式在 $u=1$ 处的零点重数，再由 Descartes 符号法则估计其正零点个数。由此得到三个近似式与原函数之比的精确值域，并确定有限区间上使一致相对误差最小的常数因子。
 
-Xu、Sun 和 Chen 为反正弦、反正切和反双曲正切函数构造了三个近似式。它们在原点处的麦克劳林展开与相应函数直到七次项都相同。这种局部近似能否给出在整个区间上都成立的单侧估计？
+中文版定理 1.1 给出一般结论，第 2 节推导参数，第 3、4 节证明单调性。三个猜想的证明见第 5 节，一致相对误差的估计见第 6 节。中英文稿的章节编号有所不同。
 
-本文证明，反正弦的近似式与原函数之比在 $(0,1]$ 上严格递减，反正切和反双曲正切对应的比值则分别在 $(0,\infty)$ 和 $(0,\sqrt{105/109}]$ 上严格递增。三个比值在原点处的右极限均为 $1$，由此得到原论文猜想 1 至 3 中的全部不等式。两个有限右端点处的严格不等式也成立。
+## AI use disclosure · 人工智能使用声明
 
-证明的关键在于从原点附近的误差展开确定两个七项多项式在 $1$ 处各有一个三重根，再利用笛卡尔符号法则限制其余正根的个数。三个比值的精确值域还给出了相应的最优乘法界。
+ChatGPT (OpenAI) was used for literature searches, mathematical reasoning, proof generation and manuscript preparation. The manuscript has not been peer reviewed.
 
-> **人工智能使用声明**  
-> 本研究使用 ChatGPT（OpenAI）进行文献检索、数学推理、证明生成及论文撰写。本文尚未经过同行评议。
+本文使用 ChatGPT（OpenAI）进行文献检索、数学推理、证明生成及论文撰写。本文尚未经过同行评议。
 
 ## Original conjectures
 

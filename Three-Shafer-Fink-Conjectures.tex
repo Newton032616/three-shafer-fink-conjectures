@@ -6,15 +6,17 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
-\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{needspace}
+\usepackage[unicode,hidelinks,hyperfootnotes=false]{hyperref}
 \hypersetup{
-  pdftitle={Three Shafer-Fink conjectures of Xu, Sun and Chen},
-  pdfauthor={Identical(OpenAI)},
+  pdftitle={Proofs and Extensions of Three Shafer-Fink Type Conjectures},
+  pdfauthor={Identical},
   pdfsubject={Derivative ratios and sharp multiplicative bounds},
   pdfkeywords={Shafer-Fink inequality, inverse functions, Descartes rule of signs}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
 \DeclareMathOperator{\atanh}{arctanh}
 \newcommand{\D}{\mathcal D}
 \newcommand{\dd}{\mathrm d}
@@ -25,289 +27,537 @@
 \raggedbottom
 \setlength{\emergencystretch}{1em}
 \setlength{\parindent}{1.35em}
-\title{\bfseries Three Shafer--Fink conjectures of\\ Xu, Sun and Chen}
+\title{\bfseries Proofs and Extensions of Three Shafer--Fink Type Conjectures}
 \author{\normalsize Identical}
-\date{\small 30 December 2026}
+\date{\small v1.0 \enspace$\cdot$\enspace 1 January 2027}
 
+\allowdisplaybreaks[1]
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
 \begin{document}
 \maketitle
+\begingroup\renewcommand{\thefootnote}{}\footnotetext{\textbf{AI Use Disclosure.} ChatGPT (OpenAI) was used for literature searches, mathematical reasoning, proof generation and manuscript preparation. The manuscript has not been peer reviewed.}\endgroup
 
 \begin{abstract}
-Xu, Sun and Chen proposed bounds for the inverse sine, inverse tangent
-and inverse hyperbolic tangent by matching their Maclaurin expansions
-through degree seven. We prove all three inequalities by showing that
-each approximant divided by its target function is strictly monotone.
-A logarithmic derivative reduces the problem to two polynomials with
-seven terms each. The order of contact at the origin accounts for a
-triple root of each polynomial, leaving at most one further positive
-root. The quotient ranges give sharp multiplicative bounds, including
-strict inequalities at both finite right endpoints.
+We prove three Shafer--Fink type conjectures of Xu, Sun and Chen for the inverse sine, inverse tangent and inverse hyperbolic tangent. We embed all three functions in one family of integrals and give two sufficient conditions for strict monotonicity of the ratio of an approximant to its target. The ninth-order error forces a triple zero of a generalized polynomial with at most seven terms. Descartes' rule of signs then limits the number of remaining positive zeros. We deduce all three conjectures, determine the exact ranges of the three ratios and find the constant rescaling that minimizes the worst relative error on a finite interval.
 \end{abstract}
 
-\noindent\textit{2020 Mathematics Subject Classification.} 26D05, 33B10.\\
-\textit{Keywords.} Shafer--Fink inequalities, derivative ratios, Descartes' rule of signs.
+\noindent\textbf{Keywords.} Shafer--Fink inequalities, one-sided approximation, derivative ratios, generalized polynomials.
 
-\section{The conjectures and a monotonicity theorem}
+\noindent\textbf{2020 Mathematics Subject Classification.} 26D05, 33B10.
 
-A classical lower bound for $\arcsin x$ on $(0,1]$ is
-$3x/(2+\sqrt{1-x^2})$. One approach to improving this estimate is
-to vary the weights in the denominator \cite{Malesevic}. Xu, Sun and
-Chen \cite{XSC} also varied the exponent and the scale of $x^2$.
-For their three approximants, write
-\begin{equation}\label{eq:models}
+\section{Introduction}
+
+An algebraic approximation to $\arcsin x$ gives a lower bound if it always underestimates the function. To find out how accurate the bound is over a whole interval, we can ask how the ratio of the approximation to the true value varies. This ratio will answer all three questions below.
+
+Xu, Sun and Chen stated the following conjectures in \cite[(23), (27), (35)]{XSC}. We clear the numerical fractions in each numerator and denominator and put $\xstar=\sqrt{105/109}=\sqrt{11445}/109$.
+
+\Needspace{5\baselineskip}
+\paragraph{Conjecture 1 (inverse sine).} For $0<x<1$,
+\begin{equation}\label{eq:c1}
+ R_1(x):=\frac{1459x}{864+595(1-\frac{1741}{1785}x^2)^{1459/3482}}<\arcsin x.
+\end{equation}
+
+\Needspace{5\baselineskip}
+\paragraph{Conjecture 2 (inverse tangent).} For $x>0$,
+\begin{equation}\label{eq:c2}
+ \arctan x<R_2(x):=\frac{53x}{18+35(1+\frac{109}{105}x^2)^{53/109}}.
+\end{equation}
+
+\Needspace{5\baselineskip}
+\paragraph{Conjecture 3 (inverse hyperbolic tangent).} For $0<x<\xstar$,
+\begin{equation}\label{eq:c3}
+ \atanh x<R_3(x):=\frac{53x}{18+35(1-\frac{109}{105}x^2)^{53/109}}.
+\end{equation}
+
+The right endpoint in the third conjecture solves $1-109x^2/105=0$. We take real powers of positive bases and use $0^d=0$ for $d>0$ at an endpoint.
+
+\paragraph{What does local agreement tell us?}
+Write $f_1=\arcsin$, $f_2=\arctan$ and $f_3=\atanh$. Equations (22), (26) and (32) of \cite{XSC} give
+\[
+ f_i(x)-R_i(x)=O(x^9)\qquad(x\to0,\ i=1,2,3).
+\]
+The function $x^9(1-2x^2)$ has the same order but changes sign on $(0,1)$. We therefore separate two tasks. How do the series determine the constants in the three fractions? What additional property controls the sign of the error away from zero?
+
+\paragraph{Result and method.}
+We prove that $R_1/f_1$ is strictly decreasing and that $R_2/f_2$ and $R_3/f_3$ are strictly increasing. All three ratios tend to $1$ at zero, so these conclusions strengthen the proposed inequalities. This revision extends the contact and zero-counting argument of the earlier version of this manuscript from three special cases to a continuous parameter. The exponents can now be irrational, so we count zeros of real power sums directly.
+
+\section{Main theorem}\label{sec:main}
+
+The derivatives of the three targets are
+\[
+ f_1'(x)=(1-x^2)^{-1/2},\quad
+ f_2'(x)=(1+x^2)^{-1},\quad
+ f_3'(x)=(1-x^2)^{-1}.
+\]
+Since the targets vanish at zero, varying the exponent and the sign gives the family
+\begin{equation}\label{eq:family}
+ F_{p,\sigma}(x)=\int_0^x(1+\sigma t^2)^{-p}\,\dd t,\qquad
+ \sigma\in\{-1,1\}.
+\end{equation}
+In particular, $F_{1/2,-1}=f_1$, $F_{1,1}=f_2$ and $F_{1,-1}=f_3$. The three fractions also have a common form,
+\begin{equation}\label{eq:R}
+ R_{p,\sigma}(x)=\frac{(1+b_p)x}{b_p+(1+\sigma c_p x^2)^{d_p}}.
+\end{equation}
+The factor $1+b_p$ ensures that $R_{p,\sigma}'(0)=1=F_{p,\sigma}'(0)$. Matching the terms of degrees three, five and seven determines the remaining coefficients jointly. We state them here and derive them in the next section.
+\begin{equation}\label{eq:params}
 \begin{aligned}
- \Rsin(x)&=\frac{1459x}{864+595(1-\frac{1741}{1785}x^2)^{1459/3482}},\\[4pt]
- \Rtan(x)&=\frac{53x}{18+35(1+\frac{109}{105}x^2)^{53/109}},\\[4pt]
- \Rhyp(x)&=\frac{53x}{18+35(1-\frac{109}{105}x^2)^{53/109}}.
+ L(p)&=783+261p-172p^2,& N(p)&=216+387p-179p^2,\\
+ b_p&=\frac{72(p+1)(3-2p)}{35p(9-p)},&
+ c_p&=\frac{L(p)}{105(9-p)},\qquad d_p=\frac{N(p)}{L(p)} .
 \end{aligned}
 \end{equation}
-Set $\xstar=\sqrt{105/109}=\sqrt{11445}/109$. All powers in
-\eqref{eq:models} are taken on nonnegative bases, with $0^a=0$ for $a>0$.
-We use $\atanh x=\tfrac12\log((1+x)/(1-x))$ for $|x|<1$.
 
-\begin{theorem}\label{thm:main}
-The quotient $\Rsin(x)/\arcsin x$ is strictly decreasing on $(0,1]$.
-The quotients $\Rtan(x)/\arctan x$ and $\Rhyp(x)/\atanh x$ are strictly
-increasing on $(0,\infty)$ and $(0,\xstar]$, respectively.
-In particular,
-\begin{align}
- \Rsin(x)&<\arcsin x  &&(0<x\le 1),\label{eq:sin}\\
- \arctan x&<\Rtan(x) &&(x>0),\label{eq:tan}\\
- \atanh x&<\Rhyp(x) &&(0<x\le\xstar).\label{eq:hyp}
-\end{align}
+\Needspace{11\baselineskip}
+\begin{theorem}[One-sided bounds and strict monotonicity]\label{thm:main}
+Let $F,R$ be given by \eqref{eq:family}--\eqref{eq:params}. The ratio $R/F$ is strictly monotone in the indicated direction and the following inequalities hold.
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Case & $p$ & $\sigma$ & Range of $x$ & Conclusion\\
+\midrule
+$\mathrm S$ & $(0,27/43)$ & $-1$ & $(0,1)$ & $R/F$ decreases, $R<F$\\
+$\mathrm T_+$ & $[19/20,39/31)$ & $+1$ & $(0,\infty)$ & $R/F$ increases, $R>F$\\
+$\mathrm T_-$ & $[19/20,39/31)$ & $-1$ & $(0,1/\sqrt{c_p})$ & $R/F$ increases, $R>F$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both finite right endpoints may be included, with strictness preserved. At $x=1$ in case $\mathrm S$ the integral is improper.
 \end{theorem}
 
-On the open intervals these are precisely Conjectures~1--3 of
-\cite[formulas (23), (27) and (35)]{XSC}. The expansions in
-\cite[formulas (22), (26) and (32)]{XSC} give errors of order $O(x^9)$
-at zero. We use the first nonzero error coefficient to locate a
-multiple root in a global sign argument.
+These ranges are sufficient. We make no claim of optimality for the parameter ranges. We call the last two rows case $\mathrm T$ because their coefficients coincide. With $p,\sigma$ fixed, write $b=b_p,c=c_p,d=d_p$. Only $x$ varies during the proof.
 
-\section{Two derivative ratios for three functions}
+\paragraph{Plan of proof.}
+The integral $F$ is harder to compare directly than its derivative, which is a single power. We transfer monotonicity from $R'/F'$ to $R/F$. With $u=1+\sigma cx^2$, the first monotonicity question reduces to the sign of a sum $M(u)$ of at most seven powers. Accuracy at $x=0$ forces a triple zero at $u=1$, while the coefficient signs allow at most four positive zeros in all. Together these restrictions will determine the sign on the required interval.
 
-For any of the three pairs $(f,R)$, put
+
+\section{Determination of the parameters}\label{sec:make}
+
+\Needspace{7\baselineskip}
+\subsection{Inversion and elimination}
+
+Begin with an unknown numerator as well. Put $z=\sigma x^2$ and consider
 \[
- z=\sigma x^2,\qquad u=1+cz,\qquad v=u^a,\qquad
- P=A+Bv,\qquad R(x)=\frac{(A+B)x}{P}.
+ R(x)=\frac{ax}{b+(1+cz)^d}.
 \]
-The parameters below give $f'(x)=(1+z)^{-1/d}$. The letters
-$\mathrm S$ and $\mathrm T$ distinguish the two sets of coefficients.
-\begin{center}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}cccccccrr@{}}
-\toprule
-Case & $f(x)$ & $R(x)$ & $A$ & $B$ & $c$ & $a$ & $\sigma$ & $d$\\
-\midrule
-$\mathrm S$ & $\arcsin x$ & $\Rsin(x)$ & 864 & 595 & $1741/1785$ & $1459/3482$ & $-1$ & 2\\
-$\mathrm T$ & $\arctan x$ & $\Rtan(x)$ & 18 & 35 & $109/105$ & $53/109$ & $+1$ & 1\\
-$\mathrm T$ & $\atanh x$ & $\Rhyp(x)$ & 18 & 35 & $109/105$ & $53/109$ & $-1$ & 1\\
-\bottomrule
-\end{tabular}
-\end{center}
-Until the endpoint argument we work in the interiors of the stated
-intervals. There $u>0$ and $W=u+c-1=c(1+z)>0$. Put
-\[
- q=1-2a,\qquad Q=Au+B(qu+2a)v.
-\]
-Since $0<a<1/2$, we have $P,Q>0$. The identities
-$xu'(x)=2(u-1)$ and $Q=uP-2aB(u-1)v$ give
-\begin{equation}\label{eq:J}
- R'(x)=\frac{(A+B)Q}{uP^2},\qquad
- J(u):=\left(\frac{R'(x)}{f'(x)}\right)^d
-       =\frac Wc\left(\frac{(A+B)Q}{uP^2}\right)^d.
+Expanding the quotient directly mixes the four unknowns $a,b,c,d$ at each step. In $x/R(x)$ the parameter $b$ occurs only in the constant term. The next three coefficients follow from the binomial expansion. This observation gives the following elimination procedure.
+
+\begin{proposition}[Matching the reciprocal]\label{prop:fit}
+Suppose $f(x)/x\to1$ and
+\begin{equation}\label{eq:ABC}
+ \frac{x}{f(x)}=1+Az+Bz^2+Cz^3+O(z^4).
 \end{equation}
-In particular, $J(1)=1$. The right side depends on $\sigma$ only
-through $u$. Thus the two rows of case $\mathrm T$ use the same
-function $J$ on opposite sides of $1$.
+If $AB(2B^2-3AC)(4B^2-3AC)\ne0$, there is exactly one real parameter tuple with $a\ne0$, $b+1\ne0$ and $R-f=O(x^9)$. It is given by
+\begin{equation}\label{eq:solve}
+ c=\frac{2B^2-3AC}{AB},\quad d=\frac{4B^2-3AC}{2B^2-3AC},\quad
+ a=\frac{4B^2-3AC}{A^2B},\quad b=a-1.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Since $a(b+1)\ne0$, the quotient $R(x)/x$ tends to a nonzero constant. The identity
+\[
+ \frac{x}{R}-\frac{x}{f}=\frac{x(f-R)}{Rf},
+\]
+with $Rf$ of order $x^2$ shows that $R-f=O(x^9)$ is equivalent to a reciprocal difference of order $O(x^8)=O(z^4)$. Compare
+\[
+ \frac{x}{R}=\frac{b+1}{a}+\frac{cd}{a}z
+  +\frac{c^2d(d-1)}{2a}z^2
+  +\frac{c^3d(d-1)(d-2)}{6a}z^3+O(z^4)
+\]
+with \eqref{eq:ABC}. The constant and linear terms give $a=b+1$ and $cd/a=A$. Divide the quadratic coefficient by the linear one, then the cubic coefficient by the quadratic one. This gives
+\begin{equation}\label{eq:cancel}
+ c(d-1)=\frac{2B}{A},\qquad c(d-2)=\frac{3C}{B}.
+\end{equation}
+Subtraction leaves just $c$ on the left. Thus $c=2B/A-3C/B$. Substitution gives $d=1+2B/(Ac)$, followed by $a=cd/A$ and $b=a-1$, which yield \eqref{eq:solve}. The assumptions justify all divisions. Conversely these values satisfy all four equations, and $1+cz>0$ near zero.
+\end{proof}
 
-Along $v=u^a$ the operator $\D=u\partial_u+av\partial_v$ acts as
-$u\,\dd/\dd u$. Taking the logarithmic derivative in \eqref{eq:J} yields
+This proposition concerns local approximation. As a function of $z$, $Y=x/R$ satisfies $(1+cz)Y'=cd(Y-1)+cd/a$. Thus reciprocal matching fits the framework of first-order differential approximants determined from series data, as in Hunter and Baker~\cite{HB}. A global sign requires a separate argument.
+
+\Needspace{7\baselineskip}
+\subsection{One calculation for the whole family}
+
+Substitute $t=xs$ in \eqref{eq:family}. For $|z|<1$ the binomial series converges absolutely and uniformly for $0\le s\le1$. Hence
+\begin{align*}
+ \frac{F(x)}x
+ &=\int_0^1(1+zs^2)^{-p}\,\dd s\\
+ &=1-\frac p3z+\frac{p(p+1)}{10}z^2
+ -\frac{p(p+1)(p+2)}{42}z^3+O(z^4).
+\end{align*}
+Each integral of $s^{2k}$ contributes the factor $1/(2k+1)$. Multiplying by \eqref{eq:ABC} with $f=F$ must give $1$. Successively setting the coefficients of positive powers to zero gives
+\begin{equation}\label{eq:calcABC}
+\begin{aligned}
+ A&=\frac p3,\\
+ B&=\frac p3 A-\frac{p(p+1)}{10}=\frac{p(p-9)}{90},\\
+ C&=\frac p3 B-\frac{p(p+1)}{10}A+\frac{p(p+1)(p+2)}{42}
+    =\frac{p(-11p^2+9p+90)}{1890}.
+\end{aligned}
+\end{equation}
+The two quotients are
+\[
+ \frac{2B}A=\frac{p-9}{15},\qquad
+ \frac{3C}B=\frac{-11p^2+9p+90}{7(p-9)}.
+\]
+Upon subtraction the numerator over $105(9-p)$ is $15(-11p^2+9p+90)-7(9-p)^2=L(p)$. Thus
+\[
+ c=\frac{L(p)}{105(9-p)},\quad
+ cd=c+\frac{p-9}{15}=\frac{N(p)}{105(9-p)},\quad
+ b=\frac{3cd}p-1.
+\]
+Finally $N(p)-35p(9-p)=72(p+1)(3-2p)$ recovers \eqref{eq:params}. For $0<p<39/31$, $A,B$ are nonzero and $L(p),N(p)$ are positive, as shown below. Thus $c,cd$ are nonzero, verifying the other two nondegeneracy conditions in Proposition~\ref{prop:fit}.
+
+\paragraph{Example. Recovering the first fraction.}
+At $p=1/2$ we have $A=1/6,\ B=-17/360,\ C=367/15120$. Equations~\eqref{eq:cancel} become
+\[
+ c(d-1)=-\frac{17}{30},\qquad c(d-2)=-\frac{367}{238}.
+\]
+Hence $c=1741/1785$ and $cd=c-17/30=1459/3570$. We obtain $d=1459/3482$, $a=6cd=1459/595$ and $b=864/595$. Taking $\sigma=-1$ gives \eqref{eq:c1}. At $p=1$ the two right sides are $-8/15$ and $-11/7$. Subtraction gives $c=109/105$, whence $cd=53/105$, $d=53/109$ and $b=18/35$. The two choices of $\sigma$ now give the other two fractions.
+
+\Needspace{7\baselineskip}
+\subsection{What the parameter restrictions ensure}
+
+For $0<p<39/31<3/2$ we have $b>0$, $L=783+p(261-172p)>783$ and $N=216+p(387-179p)>216$. Completing the square gives $L\le783+261^2/688<900$. Subtraction and factorization yield
+\begin{equation}\label{eq:signs}
+ c-1=\frac{2(3-2p)(43p-27)}{105(9-p)},\qquad
+ 1-2d=\frac{3(3-2p)(39-31p)}{L}.
+\end{equation}
+Thus $c>0$ and $0<d<1/2$. In case $\mathrm S$, $c<1$, so the integrand and the fraction are defined for $0<x<1$. In case $\mathrm T_-$, $c>1$, so the base in the fraction reaches zero first, at $1/\sqrt c$. The lower cutoff $19/20$ will enter when we examine the sixth coefficient.
+
+
+\section{The derivative ratio}\label{sec:transfer}
+
+Differentiating $R/F$ leaves the integral $F$ in the numerator. The ratio $R'/F'$ involves only powers. The following special case of the monotone form of l'Hospital's rule \cite[Lemma 1]{XSC} lets us defer the integral comparison to the last step.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Transfer of monotonicity]\label{lem:transfer}
+Let $R,F$ be continuous on $[0,\ell)$ and differentiable on $(0,\ell)$, where $0<\ell\le\infty$. Suppose $R(0)=F(0)=0$ and $F'$ never vanishes. If $R'/F'$ is strictly increasing (decreasing), then so is $R/F$.
+\end{lemma}
+\begin{proof}
+Put $g=R'/F'$. The intermediate value property of derivatives gives $F'$ a constant sign. The mean value theorem gives $F(x)=xF'(\eta)$ for some $0<\eta<x$, so $F'(x)/F(x)>0$. The quotient rule gives
+\[
+ \left(\frac RF\right)'(x)=\frac{F'(x)}{F(x)}
+ \left(g(x)-\frac{R(x)}{F(x)}\right).
+\]
+Cauchy's mean value theorem supplies a point $\xi\in(0,x)$ with
+\[
+ \frac{R(x)}{F(x)}
+ =\frac{R(x)-R(0)}{F(x)-F(0)}=\frac{R'(\xi)}{F'(\xi)}=g(\xi).
+\]
+The term in parentheses is $g(x)-g(\xi)$, whose sign follows from strict monotonicity.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\subsection{One variable for both signs}
+
+Set $u=1+\sigma cx^2$. This choice simplifies both the denominator $P=b+u^d$ and the factor $xu'=2(u-1)$ that appears on differentiation. We obtain
+\begin{align*}
+ R'(x)&=(1+b)\frac{P-xd u^{d-1}u'}{P^2}\\
+ &=\frac{1+b}{P^2}\left[b+(1-2d)u^d+2du^{d-1}\right].
+\end{align*}
+Multiply numerator and denominator by $u$ to remove the negative exponent and write
+\[
+ Q=bu+[(1-2d)u+2d]u^d,\qquad W=u+c-1.
+\]
+Since $1+\sigma x^2=W/c$, we have $F'(x)=(W/c)^{-p}$. Thus
+\begin{equation}\label{eq:G}
+ g(x)=\frac{R'(x)}{F'(x)}=G(u),\qquad
+ G(u)=\left(\frac Wc\right)^p\frac{(1+b)Q}{uP^2}.
+\end{equation}
+On the open intervals of the theorem, $u,W>0$. Since $b>0$ and $0<d<1/2$, every term in $P,Q$ is positive. We can therefore take logarithms of $G$. We differentiate $g$ in $x$ and $G$ in $u$, so the two derivatives need not have the same sign.
+
+\Needspace{7\baselineskip}
+\subsection{Reducing the sign question to a power sum}
+
+Multiplication by $u$ clears the term $1/u$ from the logarithmic derivative while preserving every exponent. Introduce the Euler operator $\D=u\,\dd/\dd u$, so $\D u^\alpha=\alpha u^\alpha$. Then
+\[
+ \frac{uG'}{G}=\frac{pu}{W}+\frac{\D Q}{Q}-1-2\frac{\D P}{P}
+ =\frac{pu}{W}+\frac{\D Q-Q}{Q}-2\frac{\D P}{P}.
+\]
+Define the numerator after clearing denominators by
 \begin{equation}\label{eq:M}
- \begin{aligned}
- M(u)&:=WQP\,\D\log J\\
-     &=\bigl[uQ+dW(\D Q-Q)\bigr]P-2dWQ\,\D P .
- \end{aligned}
+ M(u)=puQP+W\big[(\D Q-Q)P-2Q\D P\big].
 \end{equation}
-Consequently $M(u)$ and $J'(u)$ have the same sign wherever $u,W>0$.
-The second line defines $M$ for every $u>0$, even when $W\le 0$.
+Formula \eqref{eq:M} defines $M$ for every $u>0$. For $W>0$ and $x$ in the corresponding open interval,
+\begin{equation}\label{eq:bridge}
+ \frac{uG'(u)}{G(u)}=\frac{M(u)}{WQP},\qquad
+ g'(x)=\frac{2G(u)}{xuWQP}(u-1)M(u).
+\end{equation}
+The last equality uses $u'=2(u-1)/x$. It remains to determine the sign of $(u-1)M(u)$. The factor $u-1$ accounts for the direction of the change of variable.
 
-\section{A triple root and a count of sign changes}
+\section{Positive zeros of the generalized polynomial}\label{sec:count}
 
-\begin{lemma}\label{lem:contact}
-At $u=1$ the function $M$ has a zero of order three. Its sign just
-to the right of $1$ is negative in case $\mathrm S$ and positive in
-case $\mathrm T$.
-\end{lemma}
+\Needspace{7\baselineskip}
+\subsection{Expanding in two steps}\label{sec:terms}
 
-\begin{proof}
-Write $R(x)=x r(z)$, where
+Temporarily write $v=u^d$, so $\D v=dv$. In \eqref{eq:M} the term $bu$ in $Q$ is unchanged by $\D$ and cancels on subtraction. Thus
 \[
- r(z)=\frac{A+B}{A+B(1+cz)^a}=\sum_{n\ge0}r_n z^n .
+ \D P=dv,\qquad \D Q-Q=d(1-2d)uv+2d(d-1)v.
 \]
-This power series converges in a neighborhood of zero. Multiplication
-by the denominator gives a short recurrence for the required coefficients,
+To track the powers separately, first expand the initial term and the bracket in \eqref{eq:M}. Denote the bracket by $B_0$.
+\begin{align*}
+ puQP&=pb^2u^2+2pb(1-d)u^2v+p(1-2d)u^2v^2\\
+ &\quad +2pbd\,uv+2pd\,uv^2,\\
+ B_0&=2bd(d-1)v-2d(d+1)v^2\\
+ &\quad-bd(1+2d)uv-d(1-2d)uv^2.
+\end{align*}
+Now $M=puQP+uB_0+(c-1)B_0$. For instance, all three summands contribute to the coefficient of $uv$,
 \[
- r_0=1,\qquad
- r_n=-\frac{B}{A+B}\sum_{j=1}^n\binom aj c^j r_{n-j}\quad(n\ge1).
+ 2pbd+2bd(d-1)-bd(1+2d)(c-1).
 \]
-Since $R'(x)=r(z)+2zr'(z)$, the coefficient of $z^n$ in
-$R'(x)-f'(x)$ is $(2n+1)r_n-\binom{-1/d}{n}$.
-The recurrence gives the following values, with
-$K=9r_4-\binom{-1/d}{4}$.
-\begin{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}crrrrr@{}}
-\toprule
-Case & $r_1$ & $r_2$ & $r_3$ & $r_4$ & $K$\\
-\midrule
-$\mathrm S$ & $-1/6$ & $3/40$ & $-5/112$ & $242329/7996800$ & $-59/83300$\\
-$\mathrm T$ & $-1/3$ & $1/5$ & $-1/7$ & $409/3675$ & $2/1225$\\
-\bottomrule
-\end{tabular}
-\end{center}
-In both rows the coefficients of orders zero through three cancel.
-As $z=(u-1)/c$ and $f'(0)=1$, we obtain
-\[
- R'(x)-f'(x)=Kz^4+O(z^5),\qquad
- \log J(u)=\frac{dK}{c^4}(u-1)^4+O((u-1)^5).
-\]
-These are analytic expansions near $z=0$ and $u=1$, respectively.
-Differentiating the latter series and using $W(1)=c$ and
-$P(1)=Q(1)=A+B$ in \eqref{eq:M} gives
-\[
- M(u)=\frac{4dK(A+B)^2}{c^3}(u-1)^3+O((u-1)^4).
-\]
-The two nonzero values of $K$ give the assertion.
-\end{proof}
-
-\begin{lemma}\label{lem:sign}
-In case $\mathrm S$, $M(u)>0$ for $0<u<1$.
-In case $\mathrm T$, $M(u)<0$ for $0<u<1$ and $M(u)>0$ for $u>1$.
-\end{lemma}
-
-\begin{proof}
-Put $h=c-1$. To expand \eqref{eq:M}, use
-\[
- \D P=aBv,\qquad
- \D Q-Q=Bv\bigl[aq u+2a(a-1)\bigr].
-\]
-In the table each term of $M$ is the product of the first three
-columns. The last two columns give its coefficient sign after
-substitution of the two parameter sets.
+Collecting the remaining terms and restoring $v=u^d$ gives $M(u)=\sum_{j=1}^7 A_j u^{\lambda_j}$. The indexed coefficients $A_j$ refer only to this sum.
 \begin{center}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}cclcc@{}}
+\begin{tabular}{@{}cccl@{}}
 \toprule
-Monomial & Factor & Remaining coefficient & $\mathrm S$ & $\mathrm T$\\
+$j$ & Term & $\lambda_j$ & Coefficient $A_j$\\
 \midrule
-$v$     & $AB$  & $-2da(1-a)h$                          & $+$ & $-$\\
-$v^2$   & $B^2$ & $-2da(1+a)h$                          & $+$ & $-$\\
-$uv$    & $AB$  & $2a-da[2(1-a)+(1+2a)h]$               & $-$ & $+$\\
-$uv^2$  & $B^2$ & $2a-da[2(1+a)+qh]$                    & $-$ & $-$\\
-$u^2$   & $A^2$ & $1$                                   & $+$ & $+$\\
-$u^2v$  & $AB$  & $1+q-da(1+2a)$                        & $-$ & $+$\\
-$u^2v^2$& $B^2$ & $q(1-da)$                             & $+$ & $+$\\
+1 & $v$ & $d$ & $2bd(c-1)(d-1)$\\
+2 & $v^2$ & $2d$ & $-2d(c-1)(d+1)$\\
+3 & $uv$ & $1+d$ & $bd[2(p+d-1)-(1+2d)(c-1)]$\\
+4 & $uv^2$ & $1+2d$ & $d[2(p-d-1)-(1-2d)(c-1)]$\\
+5 & $u^2$ & $2$ & $b^2p$\\
+6 & $u^2v$ & $2+d$ & $b[2p(1-d)-d(1+2d)]$\\
+7 & $u^2v^2$ & $2+2d$ & $(p-d)(1-2d)$\\
 \bottomrule
 \end{tabular}
 \end{center}
-For example, the penultimate coefficient after division by $AB$ is
-$-1146757/3031081$ in case $\mathrm S$ and $813/11881$ in case
-$\mathrm T$. The order of the rows matters. Since $0<a<1/2$,
+The restriction $0<d<1/2$ gives the strict order
 \[
- a<2a<1+a<1+2a<2<2+a<2+2a.
+ d<2d<1+d<1+2d<2<2+d<2+2d.
 \]
-Writing $a=\ell/k$ with positive integers $\ell,k$, we see that
-$F(t)=M(t^k)$ is a polynomial in $t$ with the terms in increasing
-degree as displayed. The map $t\mapsto t^k$ preserves the order of
-the zero at $1$ since its derivative there is $k>0$.
+The coefficients have mixed signs. Instead of comparing their magnitudes, we ask how often $M$ can cross or touch the axis. A bound on the total multiplicity will let us deduce the sign on a whole interval from a few local tests.
 
-By Descartes' rule of signs \cite{Wang}, the number of positive zeros
-of $F$, counted with multiplicity, is at most the number of sign
-changes. In case $\mathrm T$ there are three changes. The triple
-root at $1$ from Lemma~\ref{lem:contact} exhausts this count, so the
-local signs on both sides persist throughout the two intervals.
+\Needspace{7\baselineskip}
+\subsection{Descartes' rule for real exponents}
 
-In case $\mathrm S$ there are four changes. By
-Lemma~\ref{lem:contact}, $F$ is positive immediately to the left of
-$1$ and negative immediately to its right. The leading coefficient
-is positive, so $F$ has a further zero in $(1,\infty)$. Together
-with the triple zero this leaves no positive root below $1$.
-Thus $F(t)>0$ on $(0,1)$, which proves the claim for $M$.
+\Needspace{6\baselineskip}
+\begin{lemma}[Generalized Descartes rule, see~\cite{Jameson}]\label{lem:desc}
+Let $H(u)=\sum_{j=1}^n a_j u^{\mu_j}$ be nonzero with real exponents $\mu_1<\cdots<\mu_n$. Let $V(H)$ count sign changes after zero coefficients are deleted. The number $Z(H)$ of positive zeros, counted with multiplicity, satisfies $Z(H)\le V(H)$.
+\end{lemma}
+
+\begin{proof}
+Discard zero terms. The lowest and highest powers determine the signs near zero and infinity, respectively. All positive zeros therefore lie in a compact subinterval of the positive half-line. Since $H$ is real analytic and is not identically zero, these zeros are finite in number and each has finite multiplicity.
+
+Induct on the number of terms. One term has no positive zeros. Assume the result for $n-1$ terms and put $K(u)=u^{-\mu_1}H(u)$. This factor preserves positive zeros, their multiplicities and the coefficients. Differentiation removes the constant $a_1$ and multiplies the other coefficients by positive factors $\mu_j-\mu_1$. Hence $Z(K')\le V(K')$ by induction.
+
+If $K$ has no positive zero we are done. Otherwise let its distinct positive zeros be $u_1<\cdots<u_m$ with multiplicities $k_1,\ldots,k_m$. Rolle's theorem gives a derivative zero in each intervening interval, and the original zeros contribute $k_i-1$ each. Consequently
+\[
+ Z(K')\ge (m-1)+\sum_{i=1}^m(k_i-1)=Z(K)-1.
+\]
+If $a_1,a_2$ have opposite signs, $V(K')=V(H)-1$, which suffices. Otherwise change the overall sign if necessary to make them positive. Since $K(0^+)=a_1>0$ and the lowest term of $K'$ has positive coefficient, choose $0<\varepsilon<u_1$ with $K(\varepsilon),K'(\varepsilon)>0$. The mean value theorem on $[\varepsilon,u_1]$ gives a point $\xi$ with
+\[
+ K'(\xi)=\frac{-K(\varepsilon)}{u_1-\varepsilon}<0.
+\]
+By continuity $K'$ has a further zero in $(\varepsilon,\xi)$. It precedes the first positive zero and was not counted above. Now $Z(H)=Z(K)\le Z(K')\le V(K')=V(H)$.
 \end{proof}
 
-\section{Quotient monotonicity and sharp bounds}
+
+\Needspace{7\baselineskip}
+\subsection{Sign variations}
+
+\begin{lemma}\label{lem:budget}
+Counting multiplicities, $M$ has at most four positive zeros in case $\mathrm S$ and at most three in case $\mathrm T$.
+\end{lemma}
+\begin{proof}
+Since $A_5=b^2p>0$, $M$ is not identically zero. The first two coefficients both have sign opposite to $c-1$. An asterisk below allows any sign, including zero.
+
+For $0<p<27/43$, \eqref{eq:signs} gives $c<1$. The signs are
+\[
+ (+,\ +,\ *,\ *,\ +,\ *,\ *).
+\]
+Between the second and fifth entries the two ends have the same sign. The number of changes must be even and there are at most three transitions, so at most two changes occur. The last two entries add at most two more.
+
+For $19/20\le p<39/31$ we have $c>1$ and $p>d$, so $A_7>0$. To lower the bound to three, it suffices to prove $A_6>0$. If $p\ge1$ then
+\[
+ 2p(1-d)>1>d(1+2d).
+\]
+If $19/20\le p<1$, then $d=N/L>216/900>1/20$, so $p+1+d>2$. By \eqref{eq:signs}, $1-2d>3\cdot1\cdot8/900=2/75$. Rearrangement gives
+\[
+ \frac{A_6}{b}
+ =p-1+(1-2d)(p+1+d)>-\frac1{20}+\frac4{75}=\frac1{300}>0.
+\]
+The pattern $(-,-,*,*,+,+,+)$ permits at most three changes. Apply Lemma~\ref{lem:desc} to both patterns.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:contact}
+
+\Needspace{7\baselineskip}
+\subsection{From ninth-order error to a triple zero}
+
+We have an upper bound on the number of positive zeros. To use it, we must locate enough zeros. Multiplicity is decisive here. The matching conditions account for three zeros at a single point.
+
+\begin{lemma}\label{lem:three}
+In every case of Theorem~\ref{thm:main}, $M$ has a zero of multiplicity at least three at $u=1$. In case $\mathrm S$, $M'''(1)<0$.
+\end{lemma}
+\begin{proof}
+Both $F$ and $R$ are odd and analytic near zero. Matching through degree seven gives $R-F=Kx^9+O(x^{11})$ for some $K$. Differentiating the convergent Taylor series term by term and using $F'=1+O(x^2)$ gives
+\[
+ G(u)-1=\frac{R'-F'}{F'}=9Kx^8+O(x^{10}).
+\]
+Analyticity justifies differentiation. An order estimate alone would not. Since $(u-1)^4=c^4x^8$,
+\[
+ G(u)=1+\frac{9K}{c^4}(u-1)^4+O((u-1)^5).
+\]
+Formula \eqref{eq:G} makes $G$ analytic in a neighborhood of $1$, since $W(1)=c>0$ and $P(1)=Q(1)=1+b$. The one-sided expansion thus determines its Taylor coefficients. Differentiating once more and using \eqref{eq:bridge} gives
+\begin{equation}\label{eq:contact}
+ M(u)=\frac{uWQP}{G(u)}G'(u)
+     =\frac{36K(1+b)^2}{c^3}(u-1)^3+O((u-1)^4).
+\end{equation}
+Thus $M(1)=M'(1)=M''(1)=0$. This suffices in case $\mathrm T$. In case $\mathrm S$ we also need the sign immediately to the left of $1$.
+
+\smallskip\noindent\textbf{Removing three terms.}
+The exponents in rows $2,4,7$ are $2d,1+2d,2+2d$. In $J(u)=M(u)/u^{2d}$ these terms form a quadratic polynomial and disappear on taking three derivatives. Since $J(1)=J'(1)=J''(1)=0$, the product rule applied to $M=u^{2d}J$ gives $M'''(1)=J'''(1)$. The four remaining terms yield
+\begin{align*}
+ M'''(1)={}&-d(1+d)(2+d)A_1+d(1-d)(1+d)A_3\\
+           &-4d(1-d)(1-2d)A_5-d(1-d)(2-d)A_6.
+\end{align*}
+Substitution from the table and division by $bd(1-d)>0$ give
+\begin{align*}
+ \frac{M'''(1)}{bd(1-d)}
+  ={}&2d(1+d)(2+d)(c-1)\\
+     &+d(1+d)[2(p+d-1)-(1+2d)(c-1)]\\
+     &-4bp(1-2d)-(2-d)[2p(1-d)-d(1+2d)]\\
+  ={}&3d(1+d)(c-1)+3d^2-4p(1+b)(1-2d).
+\end{align*}
+In the last line we collected first the terms in $c-1$ and then those in $p$. The original linear matching condition $cd/(1+b)=p/3$ now eliminates $p(1+b)$, giving
+\[
+ M'''(1)=3bd^2(1-d)\big[(9d-3)c-1\big].
+\]
+By \eqref{eq:params},
+\[
+ (9d-3)c-1=\frac{9N-3L-105(9-p)}{105(9-p)}
+ =-\frac{73p^2-187p+90}{7(9-p)}.
+\]
+The quadratic $h(p)=73p^2-187p+90$ has derivative $146p-187<0$ on $[0,27/43]$, and $h(27/43)=2520/1849>0$. Hence $M'''(1)<0$ in case $\mathrm S$.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\subsection{Excluding extra zeros and completing the proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Let $g(x)=R'(x)/f'(x)=J(u)^{1/d}$. On each open interval $J$ is
-positive. In case $\mathrm S$, $u$ decreases from $1$ towards $1-c$
-and $J'(u)>0$ by Lemma~\ref{lem:sign}. Hence $g$ strictly decreases.
-For $\arctan$, $u>1$ increases and $J'(u)>0$. For $\atanh$, $u<1$
-decreases and $J'(u)<0$. Thus $g$ strictly increases in both
-instances of case $\mathrm T$.
-
-As $R(0)=f(0)=0$ and $f'>0$, differentiation gives
+\textbf{Case $\mathrm S$.} As $x$ increases from $0$ to $1$, $u$ decreases from $1$ to $u_0=1-c>0$. At $u_0$ we have $W=0$, so \eqref{eq:M} reduces to
 \[
- \left(\frac{R}{f}\right)'(x)
- =\frac{f'(x)}{f(x)^2}
-   \int_0^x \bigl(g(x)-g(y)\bigr)f'(y)\,\dd y .
+ M(u_0)=pu_0Q(u_0)P(u_0)>0.
 \]
-The integrand has a strict sign for $0<y<x$, so $R/f$ has the same
-strict monotonicity as $g$. All three quotients tend to $1$ at zero
-because $R'(0)=f'(0)=1$.
+This evaluation uses the algebraic expression for $M$, avoiding division by $W$ at the endpoint. At the other end, Lemma~\ref{lem:three} gives
+\[
+ M(u)=\frac{M'''(1)}6(u-1)^3+O((u-1)^4)>0
+ \qquad(1-\delta<u<1)
+\]
+for sufficiently small $\delta>0$. The leading term is positive because $M'''(1)<0$ and $u-1<0$. Lemma~\ref{lem:budget} allows at most four positive zeros counting multiplicities. The triple zero at $1$ leaves room for only one simple zero in $(u_0,1)$. Such a zero would reverse the sign, contradicting positivity near both ends. A zero without a sign change would have multiplicity at least two, also impossible. Hence $M>0$ on $(u_0,1)$. As $u-1<0$, \eqref{eq:bridge} gives $g'<0$.
 
-At $x=1$ for $\arcsin$ and at $x=\xstar$ for $\atanh$, the quotients
-extend continuously. For any interior point $x$, choose a point $y$
-strictly between $x$ and the endpoint. The strict comparison of the
-quotients at $x$ and $y$ persists between $x$ and the endpoint by
-monotonicity and continuity. This proves the endpoint assertions
-without differentiating there.
+\smallskip\noindent\textbf{Case $\mathrm T$.} The upper bound is now three. Lemma~\ref{lem:three} has accounted for all positive zeros, so $M$ has a constant sign on either side of $1$. The limits
+\[
+ \lim_{u\to0^+}\frac{M(u)}{u^d}=A_1<0,\qquad
+ \lim_{u\to\infty}\frac{M(u)}{u^{2+2d}}=A_7>0
+\]
+give $M<0$ on $(0,1)$ and $M>0$ on $(1,\infty)$. Thus $(u-1)M(u)>0$ in either direction from $1$, and \eqref{eq:bridge} gives $g'>0$ for both choices of sign.
+
+\smallskip\noindent\textbf{Returning to the integral.} Since $R(0)=F(0)=0$ and $F'>0$, Lemma~\ref{lem:transfer} transfers strict monotonicity to $R/F$. Also,
+\[
+ \lim_{x\to0^+}\frac{R(x)}{F(x)}=\frac{R'(0)}{F'(0)}=1.
+\]
+Write $r=R/F$. In the decreasing case $r(x)<r(x/2)\le1$. In the increasing case $r(x)>r(x/2)\ge1$. These comparisons give strict inequalities.
+
+\smallskip\noindent\textbf{Finite right endpoints.} In case $\mathrm S$, $p<1$ and $(1-t^2)^{-p}\le(1-t)^{-p}$, so the integral converges at $1$. In case $\mathrm T_-$ we have $1/\sqrt c<1$, and the denominator tends to $b>0$ as the power vanishes. In each case $r$ extends continuously to the endpoint $\ell$. For $0<x<y<\ell$ we have $r(x)>r(y)\ge r(\ell)$ in the decreasing case, with reversed inequalities in the increasing case. This preserves strictness at the endpoint.
 \end{proof}
 
-\begin{corollary}\label{cor:range}
-The following bounds are sharp in the sense that each displayed
-constant is the infimum or supremum of the corresponding quotient:
+
+\Needspace{15\baselineskip}
+\section{The three conjectures as corollaries}\label{sec:cases}
+
+\begin{corollary}\label{cor:cases}
+All three conjectures \eqref{eq:c1}--\eqref{eq:c3} hold. More precisely, the three ratios have the following monotonicity and ranges.
 \begin{align*}
- \frac{2\Rsin(1)}{\pi}
- &\le \frac{\Rsin(x)}{\arcsin x}<1
- &&(0<x\le1),\\[3pt]
- 1&<\frac{\Rhyp(x)}{\atanh x}
- \le \frac{53\xstar}{18\atanh \xstar}
+ \frac{2R_1(1)}{\pi}&\le \frac{R_1(x)}{\arcsin x}<1
+ &&(0<x\le1),\\
+ 1&<\frac{R_2(x)}{\arctan x}<\infty
+ &&(0<x<\infty),\\
+ 1&<\frac{R_3(x)}{\atanh x}\le\frac{53\xstar}{18\atanh \xstar}
  &&(0<x\le\xstar).
 \end{align*}
-The range of $\Rtan(x)/\arctan x$ on $(0,\infty)$ is $(1,\infty)$.
+The first ratio decreases strictly and the other two increase strictly. Every finite bound displayed is sharp. The second ratio is unbounded.
 \end{corollary}
 
 \begin{proof}
-The two finite extremal values follow by evaluation at the right
-endpoints, using $\Rhyp(\xstar)=53\xstar/18$. For the remaining
-quotient, \eqref{eq:models} and $\arctan x\to\pi/2$ give
+The coefficients from Section~\ref{sec:make} give the following substitutions. The last column identifies the relevant row of Theorem~\ref{thm:main}.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$(p,\sigma)$ & $b$ & $c$ & $d$ & $(F,R)$ & Case\\
+\midrule
+$(1/2,-1)$ & $864/595$ & $1741/1785$ & $1459/3482$ & $(\arcsin,R_1)$ & $\mathrm S$\\
+$(1,+1)$ & $18/35$ & $109/105$ & $53/109$ & $(\arctan,R_2)$ & $\mathrm T_+$\\
+$(1,-1)$ & $18/35$ & $109/105$ & $53/109$ & $(\atanh,R_3)$ & $\mathrm T_-$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $1/2<27/43$ and $19/20\le1<39/31$, all substitutions are admissible. The theorem gives strict monotonicity and the conjectured inequalities. Each ratio tends to $1$ at zero. The finite right endpoints use $\arcsin1=\pi/2$ and $R_3(\xstar)=53\xstar/18$. Finally, $\arctan x\to\pi/2$ and $1-2(53/109)=3/109$ give
 \[
- \frac{\Rtan(x)}{\arctan x}
- \sim \frac{106}{35\pi}\left(\frac{105}{109}\right)^{53/109}
-          x^{3/109}\qquad(x\to\infty).
+ \frac{R_2(x)}{\arctan x}\sim
+ \frac{106}{35\pi}\left(\frac{105}{109}\right)^{53/109}
+ x^{3/109}\longrightarrow\infty.
 \]
-The result now follows from continuity, Theorem~\ref{thm:main} and
-the limits at zero.
+Continuity and strict monotonicity now give the exact ranges.
 \end{proof}
 
+\section{Application to uniform relative error}\label{sec:apply}
+
+Suppose we use $R$ to approximate $F$ on $0<x\le X$, where $X$ is any finite positive point allowed by Theorem~\ref{thm:main}. Must we test many points to certify a relative error tolerance? Strict monotonicity of the ratio reduces this to a single evaluation at $X$.
+
+\begin{proposition}\label{prop:error}
+Put $\rho=R(X)/F(X)$ and for $\lambda>0$ define
+\[
+ E_X(\lambda)=\sup_{0<x\le X}\left|\lambda\frac{R(x)}{F(x)}-1\right|.
+\]
+Then $E_X(1)=|\rho-1|$. Among all positive multiples $\lambda R$, the unique optimal scaling and its error are
+\begin{equation}\label{eq:best}
+ \lambda_*=\frac{2}{1+\rho},\qquad
+ \min_{\lambda>0} E_X(\lambda)=\frac{|1-\rho|}{1+\rho}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The closure of the range of $R/F$ is the closed interval with endpoints $1$ and $\rho$. For fixed $\lambda$ the convex function $s\mapsto|\lambda s-1|$ cannot exceed the larger of its endpoint values. The ratio only approaches $1$, so we use the supremum and obtain
+\[
+ E_X(\lambda)=\max\{|\lambda-1|,|\lambda\rho-1|\}.
+\]
+Setting $\lambda=1$ gives the first assertion. For every $\lambda>0$ the triangle inequality yields
+\[
+ |1-\rho|=|(\lambda\rho-1)-\rho(\lambda-1)|
+ \le|\lambda\rho-1|+\rho|\lambda-1|\le(1+\rho)E_X(\lambda).
+\]
+Since $\rho>0$ and $\rho\ne1$, equality in both steps requires equal absolute errors with opposite signs. Hence $\lambda-1=1-\lambda\rho$. This determines $\lambda_*$ in \eqref{eq:best}, and substitution attains the lower bound.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\paragraph{A numerical example.}
+Approximate $\arcsin$ by $R_1$ on $(0,1/2]$. Since $\arcsin(1/2)=\pi/6$,
+\[
+ \rho=\frac{6R_1(1/2)}{\pi}
+ =\frac{4377}{\pi[864+595(1-1741/7140)^{1459/3482}]}
+ \approx0.999999450732.
+\]
+Thus $\rho\,\arcsin x\le R_1(x)<\arcsin x$ throughout the interval. The worst relative error is about $5.49\times10^{-7}$. Using $\lambda_*R_1$ with $\lambda_*\approx1.000000274634$ reduces it to about $2.75\times10^{-7}$.
+
+For a guaranteed lower bound one should keep $R_1$. For the smallest worst relative error one can use the rescaled approximation, which overestimates near zero and underestimates at the right endpoint. For $R_2$, Corollary~\ref{cor:cases} shows that every fixed positive multiple has unbounded relative error on the whole positive half-line. This explains the restriction to finite $X$.
+
+\Needspace{13\baselineskip}
 \begin{thebibliography}{9}
-\bibitem{Malesevic}
-B.~J. Male\v{s}evi\'c,
-\href{https://files.ele-math.com/articles/mia-10-49.pdf}{An application
-of $\lambda$-method on inequalities of Shafer--Fink's type},
-\emph{Math. Inequal. Appl.} \textbf{10} (2007), 529--534.
-
-\bibitem{Wang}
-X.~Wang,
-A simple proof of Descartes's rule of signs,
-\emph{Amer. Math. Monthly} \textbf{111} (2004), 525--526.
-
 \bibitem{XSC}
 S.-W. Xu, J.-L. Sun and C.-P. Chen,
-New Shafer--Fink type inequalities for inverse trigonometric,
-inverse hyperbolic and arc lemniscate functions,
+\href{https://doi.org/10.2298/AADM250324010X}{New Shafer--Fink type inequalities for inverse trigonometric, inverse hyperbolic and arc lemniscate functions},
 \emph{Appl. Anal. Discrete Math.} \textbf{20} (2026), 81--102.
-\href{https://doi.org/10.2298/AADM250324010X}{doi:10.2298/AADM250324010X}.
+
+\bibitem{HB}
+D.~L. Hunter and G.~A. Baker, Jr.,
+\href{https://doi.org/10.1103/PhysRevB.19.3808}{Methods of series analysis. III. Integral approximant methods},
+\emph{Phys. Rev. B} \textbf{19} (1979), 3808--3821.
+
+\bibitem{Jameson}
+G.~J.~O. Jameson,
+\href{https://doi.org/10.1017/S0025557200179628}{Counting zeros of generalised polynomials: Descartes' rule of signs and Laguerre's extensions},
+\emph{Math. Gaz.} \textbf{90} (2006), 223--234.
 \end{thebibliography}
 \end{document}
-
