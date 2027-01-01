@@ -1,0 +1,34 @@
+name: Publish Shafer-Fink v1.0
+on:
+  push:
+    branches: [publish-v1.0]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Newton032616/three-shafer-fink-conjectures' && github.event.created == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Publish the verified manuscripts at dd6204d
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Newton032616/three-shafer-fink-conjectures
+          TARGET: dd6204d65e7dff54638b67b8edaaa18dc9986a73
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$TARGET"
+          files=(Three-Shafer-Fink-Conjectures{,-zh}.{pdf,tex})
+          for file in "${files[@]}"; do
+            gh api "repos/$GH_REPO/contents/$file?ref=$TARGET" -H 'Accept: application/vnd.github.raw+json' > "$file"
+          done
+          cat > notes.md <<'NOTES'
+          **三个 Shafer–Fink 型猜想的证明及推广** · Identical · v1.0
+
+          本文将反正弦、反正切与反双曲正切函数的三个猜想归结为一类二项积分的比值单调性定理，并给出三个比值的精确值域和有限区间上的最优相对误差估计。
+
+          We prove Conjectures 1–3 of Xu, Sun and Chen via a monotonicity theorem for binomial integrals. The release includes both manuscripts and their LaTeX sources. Files ending in `-zh` are in Chinese.
+
+          Mathematical preprint. ChatGPT (OpenAI) assisted with literature searches, mathematical reasoning, proof generation and writing. The paper has not been peer reviewed.
+          NOTES
+          gh release create v1.0 "${files[@]}" --target "$TARGET" --title 'Proofs and Extensions of Three Shafer–Fink Type Conjectures (v1.0)' --notes-file notes.md
