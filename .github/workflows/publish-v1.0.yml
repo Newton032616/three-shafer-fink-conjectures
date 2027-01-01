@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   publish:
-    if: github.repository == 'Newton032616/three-shafer-fink-conjectures' && github.event.created == true
+    if: github.repository == 'Newton032616/three-shafer-fink-conjectures' && github.event.before == '9a338135641ca087b1cbe3764c4774876e851496'
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
@@ -20,8 +20,14 @@ jobs:
           test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$TARGET"
           files=(Three-Shafer-Fink-Conjectures{,-zh}.{pdf,tex})
           for file in "${files[@]}"; do
-            gh api "repos/$GH_REPO/contents/$file?ref=$TARGET" -H 'Accept: application/vnd.github.raw+json' > "$file"
+            gh api "repos/$GH_REPO/contents/$file?ref=$TARGET" --jq .content | base64 -d > "$file"
           done
+          sha256sum --check <<'CHECKSUMS'
+          62d7d0e2d5a713187bff3b1f52e71661c3a048ad1c2a2c1babfe0aeae59afa54  Three-Shafer-Fink-Conjectures-zh.pdf
+          b5e1b1ed1518dafd5c1bef787b5bc2e29b23dfdbf4cf5e56311132a280be339e  Three-Shafer-Fink-Conjectures.pdf
+          bfcdc4f689791ae22770a109d6e95d3864d526510482aef91d99bc0ffba606be  Three-Shafer-Fink-Conjectures-zh.tex
+          5ff17228d8afa9ab999d8d61de656cef67a84006cf696c20f9a86fdb56976779  Three-Shafer-Fink-Conjectures.tex
+          CHECKSUMS
           cat > notes.md <<'NOTES'
           **三个 Shafer–Fink 型猜想的证明及推广** · Identical · v1.0
 
